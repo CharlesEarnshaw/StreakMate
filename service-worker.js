@@ -1,4 +1,4 @@
-const CACHE_NAME='streakmate-shell-v4.15';
+const CACHE_NAME='streakmate-shell-v4.16';
 const APP_SHELL=[
  './index.html',
  './manifest.webmanifest',
@@ -7,17 +7,15 @@ const APP_SHELL=[
  './assets/icons/icon-180.png',
  './assets/icons/icon-192.png',
  './assets/icons/icon-512.png',
- './assets/characters/poses/pose-01.webp',
+ './assets/characters/poses/pose-01.webp'
+];
+const OPTIONAL_ASSETS=[
  './assets/characters/poses/pose-02.webp',
  './assets/characters/poses/pose-03.webp',
  './assets/characters/poses/pose-04.webp',
  './assets/characters/poses/pose-05.webp',
  './assets/characters/poses/pose-06.webp',
- './assets/characters/poses/pose-07.webp',
- './assets/characters/milestones/day-07.webp',
- './assets/characters/milestones/day-15.webp',
- './assets/characters/milestones/day-30.webp',
- './assets/characters/milestones/day-60.webp',
+'./assets/characters/milestones/day-60.webp',
  './assets/characters/milestones/day-100.webp',
  './assets/characters/milestones/day-120.webp',
  './assets/characters/milestones/day-150.webp',
@@ -38,8 +36,19 @@ const APP_SHELL=[
  './assets/outfits/Amber-Rose.webp',
  './assets/outfits/Azure-Tide.webp',
  './assets/outfits/Bluebell.webp',
- './assets/outfits/Blush-Dream.webp',
+ './assets/outfits/Blush-Dream.webp'
 ];
+self.addEventListener('install',event=>{
+ event.waitUntil(
+  caches.open(CACHE_NAME).then(async cache=>{
+   await cache.addAll(APP_SHELL);
+   await Promise.allSettled(OPTIONAL_ASSETS.map(asset=>cache.add(asset)));
+  }).then(()=>self.skipWaiting())
+ );
+}); './assets/characters/poses/pose-07.webp',
+ './assets/characters/milestones/day-07.webp',
+ './assets/characters/milestones/day-15.webp',
+ './assets/characters/milestones/day-30.webp',
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));
 });
