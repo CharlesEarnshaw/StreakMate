@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#fff9f0" name="theme-color"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="StreakMate"/>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png">
+<meta content="A little consistency, a little magic. Your personal streak companion." name="description"/>
+<title>StreakMate — Keep your magic alive</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--cream:#fff9f0;--paper:#fffdf9;--ink:#393344;--muted:#91899a;--orange:#ff9b54;--orange-deep:#ed7e36;--lav:#b9a5e8;--pink:#f5bfd0;--mint:#b8dfcc;--line:#f0e9e1;--shadow:0 12px 35px rgba(84,63,91,.08);--radius:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #b9a5e8;outline-offset:3px}.app{max-width:1240px;margin:auto;padding:22px 28px 52px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px;font:900 23px 'Trebuchet MS',Arial,sans-serif;letter-spacing:-.7px}.brand-logo{width:39px;height:39px;display:block;object-fit:contain;flex:0 0 auto}.top-actions{display:flex;gap:10px}.icon-btn{border:1px solid var(--line);background:#fffdf9;width:42px;height:42px;border-radius:14px;color:#81788b;display:grid;place-items:center;transition:.2s}.icon-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.icon-btn svg{width:18px;height:18px}
+.greeting{margin:4px 0 22px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#b58e78}.greeting h1{font:900 clamp(25px,4vw,34px) 'Trebuchet MS';margin:7px 0 3px;letter-spacing:-.8px}.greeting p{color:var(--muted);margin:0;font-size:14px}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:18px;align-items:stretch}.card{background:var(--paper);border:1px solid rgba(235,225,215,.8);border-radius:var(--radius);box-shadow:var(--shadow)}.hero-card{padding:25px 27px;position:relative;overflow:hidden;min-height:340px;background:linear-gradient(145deg,#fffdf9 0%,#fff4e9 100%)}.hero-card:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#ffe4cf;opacity:.38;right:-95px;top:-115px}.hero-copy{position:relative;z-index:2;max-width:58%}.hero-copy .tiny-label{font-size:11px;letter-spacing:1.2px;font-weight:800;color:#c28b67;text-transform:uppercase}.hero-copy h2{font:900 25px/1.2 'Trebuchet MS';margin:9px 0 8px;letter-spacing:-.5px}.hero-copy p{font-size:13px;line-height:1.65;color:#877e8b;margin:0;max-width:270px}.companion-wrap{position:absolute;right:1%;bottom:-6px;width:49%;height:90%;z-index:1;display:flex;align-items:flex-end;justify-content:center}.companion{display:block;width:min(100%,275px);height:100%;max-height:315px;object-fit:contain;object-position:center bottom;border-radius:18px;filter:drop-shadow(0 10px 10px rgba(107,76,110,.12));animation:float 4s ease-in-out infinite;transform-origin:50% 90%}.companion{transition:opacity .28s ease}.companion.is-changing{opacity:0}.companion-fallback{width:min(100%,275px);height:80%;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:var(--muted);font-size:12px;background:rgba(255,255,255,.45);border:1px dashed var(--line);border-radius:18px}.achievement .medal{display:flex;align-items:center;justify-content:center;min-height:50px;font-size:0}.achievement .milestone-art{display:block;width:40px;height:50px;object-fit:contain;filter:grayscale(1);opacity:.45}.achievement.unlocked .milestone-art{filter:none;opacity:1}.achievement .medal-emoji{font-size:22px}.achievement .achievement-desc{display:none}[hidden]{display:none!important}.companion .cloak{fill:#a997d9}.companion .hair{fill:#59405f}.companion .hair-light{fill:#8c6488}.companion .dress{fill:#f4a8bb}.companion .ribbon{fill:#ffb46d}.companion .skin{fill:#ffe0cf}.companion .eye{fill:#51405c}.companion .shine{fill:white}.companion .star{fill:#ffbf70}.companion .crown{fill:#f6c96d}.companion.state-3 .mouth,.companion.state-7 .mouth,.companion.state-14 .mouth,.companion.state-30 .mouth,.companion.state-60 .mouth,.companion.state-100 .mouth{stroke:#b76b7c;stroke-width:2.5;fill:none;stroke-linecap:round}.companion.state-14 .cloak,.companion.state-30 .cloak{fill:#8e9bd0}.companion.state-30 .dress{fill:#d7b4ed}.companion.state-60 .cloak{fill:#7588b9}.companion.state-60 .dress,.companion.state-100 .dress{fill:#f0c27f}.companion.state-100 .crown{fill:#fff0a7}.companion.state-100 .star{fill:#ffe58a}
+.hero-foot{position:absolute;left:27px;bottom:22px;z-index:3;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#a18472}.sparkle{color:#eaa45e;font-size:15px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat-card{padding:21px 21px 18px;min-height:160px;position:relative;overflow:hidden}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700}.stat-icon{width:34px;height:34px;border-radius:12px;display:grid;place-items:center}.stat-icon svg{width:19px}.stat-icon.flame{background:#fff0e4;color:#f18a42}.stat-icon.streak-logo-icon img{display:block;width:23px;height:23px;object-fit:contain}.stat-icon.days{background:#f1ecff;color:#9b83d5}.stat-value{font:900 38px 'Trebuchet MS';letter-spacing:-1.4px;margin-top:12px;line-height:1}.stat-caption{font-size:11px;color:#a49ba7;margin-top:6px}.stat-card.wide{grid-column:span 2;min-height:128px;display:flex;align-items:center;justify-content:space-between}.wide .stat-value{font-size:30px;margin:0}.record-note{font-size:11px;color:#a49ba7;margin-top:5px}.record-badge{width:54px;height:54px;border-radius:18px;background:#eaf6ef;display:grid;place-items:center;color:#64a981}.record-badge svg{width:26px}
+.checkin{margin-top:19px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.checkin h3{font:900 17px 'Trebuchet MS';margin:0 0 4px}.checkin p{margin:0;color:var(--muted);font-size:12px}.primary-btn{border:0;background:var(--orange);color:#fff;font-weight:800;font-size:13px;padding:14px 20px;border-radius:15px;box-shadow:0 7px 0 #e98745,0 10px 20px rgba(239,140,72,.18);transition:transform .15s,box-shadow .15s;white-space:nowrap}.primary-btn:hover{transform:translateY(-2px);box-shadow:0 9px 0 #e98745,0 13px 22px rgba(239,140,72,.2)}.primary-btn:active{transform:translateY(4px);box-shadow:0 3px 0 #e98745}.primary-btn:disabled{background:#d8d1d7;box-shadow:0 5px 0 #c8c0c8;cursor:default;transform:none}
+.content-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:20px}.section-card{padding:23px 24px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.section-head h3{font:900 17px 'Trebuchet MS';margin:0}.section-sub{font-size:11px;color:var(--muted)}.month-nav{display:flex;align-items:center;gap:9px}.month-nav strong{font-size:12px;min-width:106px;text-align:center}.month-nav button{border:1px solid var(--line);background:#fff;border-radius:9px;width:27px;height:27px;color:#92889b}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.weekday{font-size:10px;color:#aaa1ad;font-weight:800;padding-bottom:7px}.day{height:38px;border-radius:12px;display:grid;place-items:center;font-size:11px;color:#777080;position:relative;transition:.18s}.day.empty{pointer-events:none}.day.today{border:1.5px solid var(--orange);font-weight:900;color:#d97c3e}.day.done{background:#ffe4d1;color:#c86f32;font-weight:900}.day.protected{background:#edf5ff;color:#4f85b8;font-weight:900}.day.missed{background:#f4eff0;color:#b5aab3}.day.future{color:#d4cdd3}.day.selected{box-shadow:inset 0 0 0 2px var(--lav)}.day:not(.empty):hover{background:#f4edff;cursor:pointer}.calendar-legend{display:flex;gap:15px;align-items:center;margin-top:14px;font-size:10px;color:#a49ba7}.legend{display:flex;align-items:center;gap:5px}.dot{width:8px;height:8px;border-radius:3px;background:#ffe4d1}.dot.protected{background:#d7e9ff}.dot.missed{background:#f4eff0}.dot.today{background:#fff;border:1.5px solid var(--orange)}.month-total{margin-left:auto;font-weight:800;color:#9c8ba5}
+.progress-card{padding:23px 24px}.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.progress-top h3{font:900 17px 'Trebuchet MS';margin:0}.level-pill{font-size:10px;font-weight:800;color:#8e7bbd;background:#f1ecff;padding:7px 10px;border-radius:20px}.progress-track{height:9px;background:#f1edf0;border-radius:99px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ffb06f,#b9a5e8);border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}.progress-labels{display:flex;justify-content:space-between;color:#a49ba7;font-size:10px;margin-top:8px}.next-reward{display:flex;align-items:center;gap:12px;background:#fbf7ff;border-radius:16px;padding:12px;margin-top:18px}.reward-icon{width:43px;height:43px;border-radius:13px;background:#eee7ff;display:grid;place-items:center;font-size:20px}.reward-text strong{display:block;font:800 12px 'Trebuchet MS'}.reward-text span{font-size:10px;color:#9d93a5}
+.achievements{margin-top:20px}.achievements .section-head{margin-bottom:13px}.achievement-list{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.achievement{border:1px solid var(--line);border-radius:15px;padding:12px 8px;text-align:center;background:#fffdfa;min-width:0}.achievement .medal{font-size:22px;display:block;margin-bottom:6px;filter:grayscale(1);opacity:.45}.achievement.unlocked{background:#fff8ef;border-color:#f8dfc9}.achievement.unlocked .medal{filter:none;opacity:1}.achievement strong{display:block;font:800 10px 'Trebuchet MS';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.achievement small{font-size:9px;color:#a49ba7}
+.footer{display:flex;justify-content:space-between;gap:12px;margin:24px 3px 0;color:#b0a6b0;font-size:10px}.footer button{border:0;background:none;color:#a58fba;font-size:10px;font-weight:700;padding:0}
+.modal-backdrop{position:fixed;inset:0;background:rgba(54,43,61,.36);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:2005}.modal-backdrop.show{display:flex;animation:fade .2s}.modal{background:#fffdf9;border-radius:25px;padding:27px;max-width:390px;width:100%;box-shadow:0 24px 70px rgba(42,30,49,.2);text-align:center;animation:pop .3s}.modal .big-emoji{font-size:48px;display:block;margin:4px 0 10px;animation:bounce .8s}.modal h2{font:900 23px 'Trebuchet MS';margin:0 0 7px}.modal p{font-size:13px;color:#938a99;line-height:1.6;margin:0 0 20px}.modal-actions{display:flex;gap:9px;justify-content:center}.secondary-btn{border:1px solid var(--line);background:#fff;color:#857b8d;font-weight:700;border-radius:13px;padding:12px 17px;font-size:12px}.modal .primary-btn{padding:12px 18px}
+.settings-modal{text-align:left;max-width:430px}.settings-modal h2{text-align:left}.settings-row{padding:13px 0;border-bottom:1px solid var(--line)}.settings-row label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.settings-row input{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff}.settings-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.settings-actions button{flex:1;min-width:115px}.danger{color:#d36b6b;border-color:#f2d8d8}.hidden-file{display:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#403849;color:white;border-radius:13px;padding:12px 17px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:40;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-12px;width:8px;height:12px;z-index:35;pointer-events:none;animation:fall 1.7s ease-in forwards;border-radius:3px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}@keyframes fall{to{transform:translate(var(--drift),105vh) rotate(720deg);opacity:.1}}
+@media(max-width:800px){.app{padding:17px 17px 35px}.hero-grid,.content-grid{grid-template-columns:1fr}.hero-card{min-height:300px}.companion-wrap{width:48%;right:0}.stats-grid{grid-template-columns:1fr 1fr}.content-grid{margin-top:16px}}
+@media(max-width:480px){.app{padding:14px 13px 30px}.topbar{margin-bottom:22px}.brand{font-size:21px}.greeting h1{font-size:27px}.hero-card{min-height:270px;padding:20px}.hero-copy{max-width:63%}.hero-copy h2{font-size:22px}.hero-copy p{font-size:12px}.companion-wrap{width:47%;height:85%;right:-2%;bottom:-4px}.hero-foot{left:20px;bottom:16px}.stat-card{padding:16px;min-height:142px}.stat-value{font-size:33px}.stat-card.wide{min-height:110px}.checkin{padding:17px;align-items:flex-start;flex-direction:column}.checkin .primary-btn{width:100%}.section-card,.progress-card{padding:19px 16px}.calendar-grid{gap:4px}.day{height:36px;border-radius:10px}.achievement-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.achievement{padding:10px 4px}.achievement strong{font-size:9px}.footer{flex-direction:column}.calendar-legend{gap:9px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+.currency-pill{display:flex;align-items:center;gap:7px;background:#fffdf9;border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:#d96b85;box-shadow:0 5px 18px rgba(84,63,91,.05)}
+.currency-pill strong{color:var(--ink);font-size:14px;font-weight:900}.currency-pill small{font-size:11px;color:var(--muted);font-weight:800}
+.freeze-shop-card{grid-column:1/-1;padding:20px 22px}
+.freeze-capacity{background:#f0eafa;color:#8069b4;border-radius:999px;padding:7px 12px;font-weight:900;font-size:13px}
+.freeze-shop-row{display:flex;align-items:center;gap:14px;margin-top:14px}
+.freeze-icon{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:#edf5ff;color:#7eacd8;display:grid;place-items:center;font-size:24px}
+.freeze-shop-copy{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.freeze-shop-copy strong{font-size:14px}.freeze-shop-copy small{font-size:12px;color:var(--muted);line-height:1.4}
+#buyFreezeBtn:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+@media(max-width:600px){.freeze-shop-row{align-items:flex-start;flex-wrap:wrap}.freeze-shop-copy{flex:1 1 calc(100% - 62px)}#buyFreezeBtn{margin-left:60px}.currency-pill{padding:8px 11px}.currency-pill small{display:none}}
+
+.outfit-shop-grid,.outfit-inventory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.outfit-slot-note{font-size:12px;color:var(--muted,#817b78);margin-top:4px}
+.outfit-card{min-width:0;border:1px solid rgba(185,165,232,.35);border-radius:16px;padding:12px;background:rgba(255,255,255,.58);display:flex;flex-direction:column;gap:8px}
+.outfit-preview{height:116px;border-radius:12px;background:rgba(185,165,232,.10);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.outfit-preview img{width:100%;height:100%;object-fit:contain}
+.outfit-preview .outfit-placeholder{font-size:27px;opacity:.55}
+.outfit-card strong{font-size:13px;line-height:1.3}
+.outfit-card small{font-size:11px;color:var(--muted,#817b78)}
+.outfit-card button{width:100%;font-size:12px;padding:9px 7px}
+.outfit-card button:disabled{opacity:.48;cursor:not-allowed}
+.outfit-card.equipped{border-color:#ff9b54;box-shadow:0 0 0 2px rgba(255,155,84,.13)}
+.outfit-state{font-size:11px;font-weight:700;color:#8b78b8}
+@media(max-width:600px){.outfit-shop-grid,.outfit-inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.outfit-preview{height:105px}.outfit-card{padding:9px}}
+.outfit-shop-card{grid-column:1/-1}
+.outfit-shop-card>.freeze-shop-card{margin-top:16px;padding:16px 18px;border:1px solid var(--line);box-shadow:none;background:rgba(255,255,255,.55)}
+</style>
+<style>
+
+/* iPhone XS Max / modern iPhone layout (414 CSS px wide) */
+@media screen and (max-width: 430px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { width: 100%; overflow-x: hidden; }
+  .app {
+    width: 100%;
+    max-width: 430px;
+    padding: max(12px, env(safe-area-inset-top)) 15px
+             calc(24px + env(safe-area-inset-bottom));
+  }
+  .topbar { margin-bottom: 19px; }
+  .brand { gap: 9px; font-size: 21px; }
+  .brand-logo { width: 36px; height: 36px; }
+  .top-actions { gap: 7px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 13px; }
+  .greeting { margin: 0 0 17px; }
+  .greeting h1 { font-size: 26px; line-height: 1.15; }
+  .greeting p { font-size: 12px; line-height: 1.5; }
+
+  .hero-grid, .content-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .hero-card {
+    min-height: 252px;
+    height: 252px;
+    padding: 19px 18px;
+    border-radius: 22px;
+  }
+  .hero-copy { max-width: 59%; }
+  .hero-copy h2 { font-size: 22px; margin: 8px 0 7px; }
+  .hero-copy p { max-width: 205px; font-size: 11.5px; line-height: 1.55; }
+  .hero-copy .tiny-label { font-size: 9px; }
+  .companion-wrap {
+    width: 48%;
+    height: 91%;
+    right: -1%;
+    bottom: -5px;
+  }
+  .companion { max-height: 244px; }
+  .hero-foot { left: 18px; bottom: 15px; font-size: 9px; }
+
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat-card {
+    min-width: 0;
+    min-height: 127px;
+    padding: 14px;
+    border-radius: 19px;
+  }
+  .stat-head { font-size: 9px; gap: 5px; }
+  .stat-icon { width: 29px; height: 29px; border-radius: 10px; flex: 0 0 auto; }
+  .stat-icon svg { width: 16px; }
+  .stat-value { font-size: 33px; margin-top: 12px; }
+  .stat-caption { font-size: 10px; }
+  .stat-card.wide {
+    grid-column: span 2;
+    min-height: 91px;
+    padding: 14px 17px;
+  }
+  .wide .stat-value { font-size: 27px; }
+  .record-badge { width: 44px; height: 44px; border-radius: 14px; }
+
+  .checkin {
+    margin-top: 12px;
+    padding: 16px;
+    gap: 13px;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 19px;
+  }
+  .checkin h3 { font-size: 15px; }
+  .checkin p { font-size: 10px; line-height: 1.4; max-width: 175px; }
+  .primary-btn { padding: 13px 14px; font-size: 11px; border-radius: 13px; }
+  .checkin .primary-btn { width: auto; flex: 0 0 auto; }
+
+  .content-grid { margin-top: 13px; }
+  .section-card, .progress-card { padding: 18px 15px; border-radius: 20px; }
+  .section-head { gap: 8px; margin-bottom: 14px; }
+  .section-head h3, .progress-top h3 { font-size: 16px; }
+  .section-sub { font-size: 9px; }
+  .month-nav { gap: 5px; }
+  .month-nav strong { min-width: 94px; font-size: 11px; }
+  .month-nav button { width: 27px; height: 27px; }
+  .calendar-grid { gap: 4px; }
+  .weekday { font-size: 9px; padding-bottom: 5px; }
+  .day { height: 37px; border-radius: 10px; font-size: 10px; }
+  .calendar-legend { flex-wrap: wrap; gap: 9px; font-size: 9px; }
+  .month-total { margin-left: auto; }
+
+  .progress-top { margin-bottom: 13px; }
+  .level-pill { font-size: 9px; padding: 6px 8px; }
+  .next-reward { margin-top: 15px; padding: 10px; }
+  .reward-icon { width: 39px; height: 39px; }
+  .achievement-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .achievement { padding: 10px 3px; border-radius: 12px; }
+  .achievement .milestone-art { width: 34px; height: 44px; }
+  .achievement .medal { font-size: 19px; }
+  .achievement strong { font-size: 8px; }
+  .achievement small { font-size: 8px; }
+
+  .footer { font-size: 9px; line-height: 1.5; gap: 7px; margin-top: 18px; }
+  .footer button { font-size: 9px; }
+  .modal { padding: 23px 19px; }
+  .settings-modal { max-height: calc(100dvh - 32px); overflow-y: auto; }
+  .settings-actions button { min-height: 42px; }
+  button, .day { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+}
+
+@media screen and (max-width: 360px) {
+  .checkin { align-items: stretch; flex-direction: column; }
+  .checkin p { max-width: none; }
+  .checkin .primary-btn { width: 100%; }
+  .hero-copy { max-width: 62%; }
+  .hero-copy p { font-size: 10.5px; }
+  .companion-wrap { width: 45%; }
+  .stat-card { padding: 12px; }
+  .stat-head { font-size: 8px; }
+  .stat-value { font-size: 30px; }
+  .month-nav strong { min-width: 83px; }
+}
+
+</style>
+<style>
+/* Phase 3.1 — persistent four-section shell */
+.app { padding-bottom: 112px; }
+.section-host { min-height: 55vh; }
+.app-section { display: block; animation: sectionEnter .18s ease-out; }
+.app-section[hidden] { display: none !important; }
+.phase-placeholder { min-height: 230px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+.phase-placeholder h2, .settings-overview h2 { font:900 22px 'Trebuchet MS'; margin:0 0 9px; }
+.phase-placeholder p, .settings-overview p { color:var(--muted); font-size:13px; line-height:1.65; max-width:560px; margin:0; }
+.settings-overview { min-height:230px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:14px; }
+.bottom-nav { position:fixed; z-index:15; left:50%; bottom:0; transform:translateX(-50%); width:min(100%,1240px); padding:10px max(18px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; background:rgba(255,253,249,.96); border:1px solid rgba(235,225,215,.9); border-bottom:0; border-radius:20px 20px 0 0; box-shadow:0 -8px 30px rgba(84,63,91,.08); backdrop-filter:blur(14px); }
+.nav-item { min-width:0; border:0; border-radius:14px; padding:7px 4px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#9a91a0; background:transparent; font:inherit; transition:background .16s,color .16s; }
+.nav-item.active { color:var(--orange-deep); background:#fff0e4; }
+.nav-icon { font-size:20px; line-height:1.1; }
+.nav-label { font-size:10px; font-weight:800; }
+@keyframes sectionEnter { from { opacity:.65; transform:translateY(3px); } to { opacity:1; transform:none; } }
+@media(min-width:801px) { .bottom-nav { bottom:14px; border:1px solid rgba(235,225,215,.9); border-radius:18px; width:min(calc(100% - 40px),620px); } .app { padding-bottom:130px; } }
+@media(max-width:430px) { .app { padding-bottom:105px; } .bottom-nav { padding-top:8px; gap:3px; } .nav-item { padding:7px 2px 5px; } .nav-icon { font-size:19px; } .nav-label { font-size:9px; } }
+</style>
+<style>
+/* Phase 3.2 — glass navigation and Nunito typography */
+:root { --font-ui: 'Nunito', 'Avenir Next', 'Segoe UI', system-ui, sans-serif; }
+html, body, button, input { font-family: var(--font-ui); }
+body { font-weight: 500; }
+.brand { font-family: var(--font-ui); font-weight: 800; letter-spacing: -.35px; }
+.greeting h1, .hero-copy h2, .checkin h3, .section-head h3,
+.progress-top h3, .phase-placeholder h2, .settings-overview h2,
+.modal h2, .reward-text strong, .achievement strong, .stat-value {
+  font-family: var(--font-ui) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.35px;
+}
+.stat-value { font-weight: 800 !important; letter-spacing: -.8px; }
+.stat-head { font-weight: 700; letter-spacing: 0; }
+.eyebrow, .hero-copy .tiny-label {
+  text-transform: none;
+  letter-spacing: .15px;
+  font-weight: 700;
+}
+.greeting h1 { letter-spacing: -.55px; }
+.greeting p, .hero-copy p, .checkin p, .section-sub, .modal p,
+.phase-placeholder p, .settings-overview p { font-weight: 500; }
+.primary-btn, .secondary-btn, .settings-row label { font-weight: 700; }
+.level-pill { font-weight: 700; letter-spacing: 0; }
+
+/* Floating glass navigation */
+.bottom-nav {
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 28px), 620px);
+  padding: 8px 10px;
+  gap: 5px;
+  background: rgba(255, 253, 249, .68);
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 24px;
+  box-shadow: 0 10px 34px rgba(69, 54, 79, .14), inset 0 1px 0 rgba(255,255,255,.65);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+.nav-item {
+  min-height: 54px;
+  padding: 6px 5px;
+  gap: 3px;
+  border-radius: 17px;
+  color: #766d80;
+  background: transparent;
+  font-family: var(--font-ui);
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+.nav-item:hover { color: #665a78; background: rgba(255,255,255,.34); }
+.nav-item.active {
+  color: #bd713e;
+  background: rgba(255, 224, 202, .48);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .42);
+}
+.nav-item:active { transform: scale(.97); }
+.nav-svg { display: block; width: 21px; height: 21px; flex: 0 0 21px; }
+.nav-label { font-size: 11px; line-height: 1.15; font-weight: 700; letter-spacing: .05px; }
+.app { padding-bottom: 132px; }
+
+@media (min-width: 801px) {
+  .bottom-nav { bottom: 18px; width: min(calc(100% - 48px), 620px); }
+  .app { padding-bottom: 150px; }
+}
+@media (max-width: 430px) {
+  .bottom-nav {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: calc(100% - 24px);
+    padding: 7px 8px;
+    gap: 3px;
+    border-radius: 22px;
+  }
+  .nav-item { min-height: 52px; padding: 5px 2px; }
+  .nav-svg { width: 20px; height: 20px; flex-basis: 20px; }
+  .nav-label { font-size: 10px; }
+  .app { padding-bottom: calc(126px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-item { transition: none; }
+}
+</style>
+
+<style>
+/* StreakMate mission and history components */
+.small-btn{padding:9px 13px;font-size:12px;white-space:nowrap}
+.mission-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mission-layout>.card:last-child{grid-column:1/-1}
+.mission-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.mission-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:15px;background:#fffdfb;min-width:0}
+.mission-row.inactive{opacity:.58;background:#f8f5f2}
+.mission-row .mission-main{flex:1;min-width:0}
+.mission-row strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.mission-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px;overflow-wrap:anywhere}
+.mission-row .mission-controls{display:flex;gap:5px;align-items:center;flex-shrink:0}
+.mission-controls button,.move-controls button{border:1px solid var(--line);background:white;border-radius:9px;padding:7px 9px;color:#756c80;font-weight:800}
+.fixed-mission-controls button{font-size:10px;padding:6px 7px;border-radius:8px}
+.mission-controls button:disabled,.move-controls button:disabled{opacity:.35;cursor:not-allowed}
+.mission-check{width:20px;height:20px;accent-color:var(--orange);flex-shrink:0}
+.mission-progress{display:flex;align-items:center;gap:12px;margin:14px 0}
+.mission-progress .progress-track{flex:1}
+.mission-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.empty-state{padding:20px 12px;text-align:center;color:var(--muted);font-size:13px;background:#fffaf5;border:1px dashed #eadfd5;border-radius:14px;margin-top:12px}
+.daily-date-row{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:12px;font-weight:800}
+.daily-date-row input{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px}
+.home-mission-progress{padding:18px;margin-top:14px}
+.home-mission-progress .section-head{margin-bottom:10px}
+.home-mission-progress .section-head h3{margin:0}
+.home-mission-progress p{margin:9px 0 4px}
+.text-link{border:0;background:none;color:var(--orange-deep);font-weight:800;padding:7px 0}
+.mission-editor{max-width:440px;text-align:left}
+.mission-editor h2{text-align:left}
+.history-card{margin-top:18px}
+.history-item{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.history-item:last-child{border-bottom:0}
+.history-status{font-weight:800}
+.history-status.done{color:#4c9a78}.history-status.pending{color:#ba8a54}
+.settings-overview{margin-top:18px}
+@media(max-width:760px){.mission-layout{grid-template-columns:1fr}.mission-layout>.card:last-child{grid-column:auto}.mission-row{align-items:flex-start}.mission-row .mission-controls{flex-wrap:wrap;justify-content:flex-end}.daily-date-row{flex-wrap:wrap}}
+</style>
+<style>
+
+</style>
+<style id="phase-3-10-mission-overrides">
+/* Keep the existing editor design while ensuring it sits above the floating navigation. */
+#missionEditorBackdrop { z-index: 2005; }
+#missionEditorBackdrop .modal { max-height: min(88vh, 680px); overflow-y: auto; }
+/* Small floating hearts appear at the location of each pointer click. */
+.click-heart{position:fixed;left:0;top:0;z-index:3000;pointer-events:none;color:#f29bb8;font-family:Arial,sans-serif;font-size:13px;line-height:1;text-shadow:0 1px 3px rgba(216,120,157,.18);will-change:transform,opacity;animation:click-heart-float 850ms ease-out forwards}
+@keyframes click-heart-float{0%{opacity:0;transform:translate3d(0,0,0) scale(.55) rotate(0deg)}15%{opacity:.95}100%{opacity:0;transform:translate3d(var(--heart-x),var(--heart-y),0) scale(1.15) rotate(var(--heart-rotate))}}
+@media(prefers-reduced-motion:reduce){.click-heart{animation:none;display:none}}
+</style>
+
+<style>
+/* StreakMate 4.18 */
+.app {padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.topbar{margin-bottom:14px}
+.brand-logo{width:35px;height:35px;border-radius:12px}
+#bottomNavigation{width:min(540px,calc(100% - 24px));padding:6px;bottom:calc(10px + env(safe-area-inset-bottom));background:#fffdf9f2;z-index:30}
+#bottomNavigation .nav-item{min-height:51px}
+.nav-item.active{color:#974416;background:#ffeadb}
+.nav-svg{width:21px;height:21px}
+.nav-label{font-size:12px}
+.toast{bottom:calc(92px + env(safe-area-inset-bottom));max-width:92vw;white-space:normal}
+#homeSection{max-width:510px;margin:auto;overflow-wrap:anywhere}
+#homeSection [hidden]{display:none!important}
+.welcome h1,.settings-page h1{font-size:clamp(24px,5vw,32px);line-height:1.15;letter-spacing:-.8px;margin:5px 0}
+#dateLabel{font-size:12px;color:#945231;font-weight:700}
+.welcome p{margin:0;color:#736779;font-size:13px}
+.portrait{margin:13px 0 0;background:radial-gradient(ellipse closest-side,#ffd9bf9e,transparent)}
+.speech{position:relative;z-index:1;padding:11px 15px;border-radius:18px;background:#fffcf8ec;box-shadow:0 5px 20px #7543300c;color:#584f60;font-size:13px;line-height:1.45}
+.speech:after{content:'';position:absolute;top:100%;left:44%;border:10px solid transparent;border-top-color:#fffcf8ec}
+.speech strong{color:#a34527;margin-right:4px}
+#talk{display:block;width:100%;height:clamp(200px,calc(100svh - 552px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),430px);border:0;background:transparent;padding:0}
+#talk{position:relative;isolation:isolate;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#talk:focus-visible{outline:2px solid #c7694a;outline-offset:2px;border-radius:18px}
+#actorFrame{margin-top:9px}
+#actor,#actorFrame{display:block;position:absolute;inset:0;transform-origin:50% 94%;pointer-events:none}
+#actor img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;user-select:none}
+#actor:has(#wink:not([hidden])) #companionArt{visibility:hidden}
+#talk.alive #actor{animation:breathe 4.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:none}48%{transform:translateY(-2px) rotate(.45deg) scale(1.002,1.012)}}
+#talk.reacting #actorFrame{animation:lean .65s ease-out}
+#talk.delighted #actorFrame{animation:cheer .8s ease-out}
+@keyframes lean{28%{transform:rotate(-3deg) translateY(-5px)}65%{transform:rotate(1deg)}}
+@keyframes cheer{20%{transform:translateY(-13px) rotate(2deg)}42%{transform:none}65%{transform:translateY(-7px) rotate(-2deg)}}
+#sparkles{position:absolute;left:50%;top:40%;pointer-events:none}
+#sparkles span{position:absolute;color:#e56480;font-size:19px;opacity:0;animation:twinkle .85s ease-out forwards;text-shadow:0 1px 3px white}
+#sparkles span:nth-child(2n){color:#e99b36;font-size:15px}
+@keyframes twinkle{0%{transform:scale(0)}30%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(38deg) scale(.72)}}
+#tapHint{position:absolute;right:3px;bottom:9px;border:1px solid #fffe;border-radius:30px;background:#fffbf2e6;padding:6px 10px;color:#8e4936;font:600 11px var(--font-ui,sans-serif);pointer-events:none}
+#talk.alive #tapHint{animation:hint 3s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(-3px)}}
+#companionFallback{position:relative}
+#motionRow{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:16px;font-weight:700;cursor:pointer;min-height:44px}
+#motionSwitch{width:24px;height:24px;accent-color:#bc5036}
+#motionHint{margin:4px 0}
+#homeSection .daily-panel{padding:15px 18px;background:transparent;border:1px solid transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.numbers,.goal{display:flex;align-items:center;text-align:center}
+.numbers>div{flex:1;font-size:12px;color:#685d72}
+.numbers>div+div{border-left:1px solid #eee2df}
+.numbers strong{display:block;font-size:23px;color:#40354b;line-height:1.15}
+#currentStreak{color:#c75231}
+.goal{justify-content:space-between;margin:12px 0 5px;font-size:13px;font-weight:700}
+.daily-panel .progress-track{height:6px;margin:0}
+#goalFill{background:linear-gradient(90deg,#b894db,#eaaace)}
+#goalLabel,#goalCount{color:#775389}
+#homeMissionNotice{font-size:13px;margin:9px 0;color:#675971}
+.daily-panel button{width:100%;min-height:46px;font-size:15px}
+#checkinBtn:disabled{opacity:1;background:#e4f3e9;color:#296647;box-shadow:none}
+.settings-page{display:grid;gap:15px;max-width:600px;margin:auto}
+.settings-page h2{font-size:18px;margin:0 0 12px}
+.settings-page p{font-size:14px;line-height:1.5;color:#655b6d}
+.settings-page .settings-actions{display:flex;flex-wrap:wrap;gap:10px}
+.settings-page button{min-height:44px}
+.settings-page .settings-actions button{flex:1}
+.settings-page input{min-width:0}
+#saveSettings{width:100%;margin-top:10px}
+#calendarGrid button{border:1px solid #eddfd9}
+@media(min-width:800px){
+ #homeSection{max-width:1000px;display:grid;grid-template-columns:1.15fr 1fr;column-gap:5%;align-items:center;padding-top:4vh}
+ .portrait{grid-column:1;grid-row:1/3;margin:0}
+ .welcome{grid-column:2;align-self:end;margin-bottom:26px}
+ #homeSection .daily-panel{grid-column:2;align-self:start;padding:26px}
+ .goal{margin-top:20px}
+ #talk{height:clamp(380px,57vh,630px)}
+ .speech{font-size:15px;padding:16px}
+}
+
+</style>
+<style>#bottomNavigation{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:min(580px,calc(100% - 16px))}
+#bottomNavigation .nav-label{font-size:clamp(10px,2.85vw,12px);letter-spacing:-.15px}
+#settingsGear{display:grid;place-items:center;border:1px solid #fff;border-radius:50%;width:44px;height:44px;background:#fffcf8;color:#665875;margin-left:9px}
+#settingsGear.active{background:#ffdfc5;color:#994321}
+.topbar>.currency-pill{margin-left:auto}
+#shopSection,#wardrobeSection{max-width:860px;margin:auto}
+.outfit-card .outfit-preview{height:clamp(157px,43vw,246px);border:0;padding:4px;background:radial-gradient(#fffaf6,#f7e6e3);position:relative}
+.outfit-preview:after{content:'⤢';position:absolute;bottom:5px;right:5px;font-size:16px;background:#fffcf8cc;border-radius:8px;width:24px;color:#564353}
+.weekly .outfit-preview:before{content:'This week';position:absolute;bottom:5px;left:5px;font-size:10px;padding:3px 6px;background:#fffaf6ed;color:#904624;border-radius:8px}
+#shopSection .section-head h3,#wardrobeSection .section-head h3{font-size:22px}
+#shopSection .section-sub,#wardrobeSection .section-sub{font-size:12px}
+.outfit-card strong{font-size:15px}
+.outfit-card .outfit-state{color:#765976}
+.outfit-card .secondary-btn{margin-top:auto;min-height:42px;color:#914220;background:#ffe7d2}
+.outfit-card .secondary-btn:disabled{opacity:1;color:#756675;background:#f3eff4}
+#outfitInventoryEmpty{padding:40px 14px;font-size:14px}
+#outfitInventoryEmpty b{color:#4b4057;font-size:18px}
+#look{margin:auto;background:#fffaf4;border:none;border-radius:26px;width:min(420px,92vw);max-height:90svh;padding:22px;text-align:center;color:#3e3349}
+#look::backdrop{background:#35253a88;backdrop-filter:blur(6px)}
+#look form button{position:absolute;right:10px;top:10px;border:0;border-radius:50%;height:40px;width:40px;font-size:24px;background:#f8e8db;color:#5e485a}
+#look h2{margin:0 32px 12px;font-size:20px}
+#look img{width:100%;height:min(52svh,490px);object-fit:contain;background:radial-gradient(#ffdec5,transparent)}
+#lookInfo{font-size:14px}
+#lookAction{width:100%}
+@media(max-width:360px){#openWardrobe{padding:9px;font-size:11px}.outfit-card strong{font-size:13px}.topbar .brand{font-size:18px;gap:5px}}
+</style><style>
+.bond-header,#bondButton{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#companionTitle{font-size:15px}
+#moodLabel{font-weight:650;font-size:12px;color:#715575;flex-shrink:0}
+#bondButton{width:100%;font:inherit;font-size:12px;font-weight:700;color:#914567;padding:7px 0;margin:1px 0 3px;background:transparent;border:0;min-height:34px}
+.bond-track{flex:1;height:6px;border-radius:8px;background:#f3e3e8;overflow:hidden}
+#bondFill{display:block;height:100%;background:linear-gradient(90deg,#ed8b94,#c16cb2);border-radius:8px;transition:width .4s}
+#bondDialog{border:none;background:#fffaf6;color:#40354b;padding:24px;width:min(92vw,385px);border-radius:24px;max-height:85svh;overflow:auto;margin:auto;font-size:14px}
+#bondDialog::backdrop{background:#38294378;backdrop-filter:blur(5px)}
+#bondDialog h2{margin:0 0 12px}
+#bondDialog h3{margin:15px 0 6px;font-size:15px}
+#bondDialog strong,.current-tier{color:#a33860;font-weight:750}
+#bondDialog p{color:#736277;line-height:1.5;margin:5px 0}
+#bondDialog form button{float:right;border:none;background:#f7e5eb;color:#883b59;border-radius:50%;width:40px;height:40px;font-size:24px}
+#bondDialog dl{display:grid;grid-template-columns:1fr auto;gap:6px;margin:10px 0}
+#bondDialog dd{font-weight:700}
+#bondDialog ol{line-height:1.65;padding-left:20px}
+#talk{background:radial-gradient(ellipse closest-side,var(--mood-color),transparent)}
+#talk[data-mood="Sleepy"] #actor{animation-duration:6.8s}
+#talk[data-mood="Excited"] #actor,#talk[data-mood="Playful"] #actor{animation-duration:2.6s}
+@media(max-width:799px){#talk{height:clamp(176px,calc(100svh - 598px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),390px)}}
+</style><style>#companionTitle{background:none;border:none;font-family:inherit;font-weight:800;color:#a34527;padding:4px 0;text-align:left;overflow-wrap:anywhere}
+#companionTitle:after{content:' ›';color:#ae6c79}
+#shopSub{overflow-wrap:anywhere}
+#shopSection [hidden]{display:none!important}
+.shop-tabs{display:flex;gap:5px;margin:15px 0;padding:4px;border-radius:16px;background:#f5ece9}
+.shop-tabs button{flex:1;min-height:40px;border:0;background:none;font:700 13px var(--font-ui,sans-serif);border-radius:12px;color:#685666}
+.shop-tabs button[aria-pressed=true]{background:#fffdf9;color:#9e4161;box-shadow:0 2px 8px #653d4714}
+#giftGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:620px){#giftGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#giftLimit{font-size:13px;font-weight:700;color:#805270;margin:10px 0}
+.gift-card{background:linear-gradient(#ffefea,#fffdfa);border:1px solid #f5dede;border-radius:18px;padding:10px 7px;display:flex;flex-direction:column;gap:5px;text-align:center;align-items:center;font-size:14px}
+.gift-card:nth-child(3n+2){background:linear-gradient(#f3e9fc,#fffcf9)}
+.gift-card:nth-child(3n){background:linear-gradient(#fff1d6,#fffcf9)}
+.gift-card span{font-size:36px;line-height:1.1}
+.gift-card small{font-size:12px;color:#98446c;margin-bottom:3px}
+.gift-card button{width:100%;padding:7px 3px;font-size:12px;min-height:42px;margin-top:auto;background:#ffe1d0;color:#944127}
+.gift-card button:disabled{opacity:1;background:#f4eeee;color:#776b73}
+#profileDialog,#giftConfirm{margin:auto;width:min(92vw,410px);max-height:88svh;padding:22px;border:none;background:#fffcf7;border-radius:26px;color:#45374b;text-align:center;overflow-wrap:anywhere;font-size:14px;overflow-y:auto}
+#profileDialog::backdrop,#giftConfirm::backdrop{background:#38294373;backdrop-filter:blur(5px)}
+#profileDialog form button{position:absolute;top:13px;right:13px;border:0;border-radius:50%;width:40px;height:40px;background:#fff9f6;color:#873950;font-size:23px}
+#profileDialog{background:linear-gradient(#fae3de,#fffaf6 220px)}
+#profileAvatar{width:110px;height:110px;border:4px solid white;border-radius:50%;background:#ffefde;object-fit:cover;object-position:center top;box-shadow:0 6px 16px #854e471a}
+#profileName,#giftName{font-size:22px;margin:7px 0}
+#profileMood,#profileLevel{font-size:13px;color:#844061;font-weight:700}
+#profileBar{display:block;width:100%;height:9px;accent-color:#cb648b;margin:12px 0 5px}
+#profilePoints,#profileSince,#giftAfter{color:#745c70;font-size:13px}
+.profile-stats{display:flex;gap:6px;margin:17px 0 7px}
+.profile-stats div{flex:1;padding:10px 0;border:1px solid #f2e0de;background:#fffe;border-radius:14px;font-size:12px}
+.profile-stats b{display:block;font-size:21px}
+#profileDialog h3{text-align:left;font-size:15px;margin:20px 0 8px}
+#profileReward{text-align:left;border-radius:13px;padding:12px;background:#f4eafa;color:#735286;font-size:13px}
+#memories{list-style:none;padding:0;margin:0;text-align:left}
+#memories li{display:flex;gap:6px;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f3e3e1;font-size:13px}
+#memories small{white-space:nowrap;color:#805a72}
+.profile-actions{display:flex;gap:8px;margin-top:16px}
+.profile-actions button{flex:1;min-height:44px;padding:9px 5px;font-size:13px}
+#giftIcon{font-size:56px}
+#giftSummary{line-height:1.5}
+</style><style>#talk{touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#actor:has(#closedEyes:not([hidden])) #companionArt{visibility:hidden}
+#talk.alive.pressing:after{content:'';position:absolute;pointer-events:none;left:var(--px);top:var(--py);width:42px;height:42px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #ffffffaa;border-top-color:#e15886;animation:holdRing .6s linear}
+@keyframes holdRing{from{transform:translate(-50%,-50%) rotate(-360deg) scale(.55);opacity:0}to{transform:translate(-50%,-50%) rotate(0);opacity:1}}
+#talk.alive.ready-hold:after{content:'♥';display:grid;place-items:center;background:#fff2f0ce;border-color:#f39baf;color:#c64272;font-size:24px}
+#talk[data-effect="stroke"] #actorFrame,#talk[data-effect="head"] #actorFrame{animation:pat .92s ease-in-out}
+@keyframes pat{30%{transform:rotate(-1.6deg) translateY(3px)}65%{transform:rotate(1deg) translateY(2px)}}
+#talk[data-effect="hold"] #actorFrame{animation:embrace 1s ease-in-out}
+@keyframes embrace{42%{transform:scale(1.034) translateY(-2px)}}
+#talk[data-effect="rapid"] #actorFrame{animation:tickle .6s ease-in-out}
+@keyframes tickle{16%,54%{transform:rotate(-2deg)}36%,72%{transform:rotate(2deg)}}
+#talk[data-effect="face"] #blush{position:absolute;pointer-events:none;left:var(--fx);top:var(--fy);width:var(--fr);height:calc(var(--fr)*.6);transform:translate(-50%,8%);animation:rosy 1s ease both;background:radial-gradient(ellipse at 22% 50%,#fa558a99,transparent 29%),radial-gradient(ellipse at 78% 50%,#fa558a99,transparent 29%)}
+@keyframes rosy{0%,100%{opacity:0}25%,72%{opacity:1}}
+#talk[data-effect="hold"] #sparkles span{color:#d54d7e}
+#gestureHelp{margin-top:12px;color:#6f5469;font-size:13px;line-height:1.6}
+#gestureHelp summary{font-weight:bold;cursor:pointer;padding:6px 0}
+#gestureHelp ul{padding-left:18px;margin:6px 0}
+</style><style>#seasonDeck{border-radius:20px;background:linear-gradient(120deg,var(--season-a),#fff7ef);padding:16px;margin:12px 0;color:var(--season-b);border:1px solid #ffffffb0}
+#seasonDeck header{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#seasonName{font-size:18px;letter-spacing:-.5px;margin:0}
+#seasonTime{background:#ffffffb0;border-radius:15px;padding:6px 9px;white-space:nowrap;font-size:11px;font-weight:bold}
+#seasonDates{font-size:11px;margin-top:4px}
+.season-summary{display:grid;grid-template-columns:1fr 38%;gap:7px;align-items:center;margin-top:8px}
+#seasonHero{border:0;background:radial-gradient(#fff9,transparent);height:155px;padding:0}
+#seasonHero img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 5px #70386017)}
+#seasonCount,#seasonHint{font-size:13px;line-height:1.5;font-weight:700}
+#seasonProgress{width:100%;display:block;accent-color:var(--season-b);height:10px;margin:9px 0}
+#seasonJump{background:var(--season-b);color:white;border-radius:14px;font-size:13px;font-weight:700;border:none;min-height:42px;padding:8px 14px;margin-top:11px}
+#seasonList p{font-size:13px;line-height:1.5}
+#seasonGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.season-look{background:#ffffffb8;color:#44334d;border:1px solid white;border-radius:15px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 4px;font-size:12px;overflow-wrap:anywhere}
+.season-look span{margin-top:auto;color:var(--season-b);font-size:11px}
+.season-look img{width:100%;height:clamp(90px,27vw,175px);object-fit:contain}
+.season-look.collected{border-color:var(--season-b)}
+#weeklyTitle{margin:22px 0 6px;font-size:18px}
+@media(max-width:470px){#seasonGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#seasonDeck{padding:12px}#seasonName{font-size:16px}}
+@media(max-width:360px){#seasonDeck header{flex-wrap:wrap}#seasonHero{height:120px}#seasonJump{padding:7px;font-size:12px}}
+#previewStage{position:relative}
+#previewStage img{display:block}
+</style><style>
+.season-sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.season-sparks i{position:absolute;font-size:14px;font-style:normal;animation:float-star 4s ease-in-out infinite;text-shadow:0 1px 3px #fff}
+.season-sparks[data-style="0"] i,.season-sparks[data-style="1"] i{animation-name:fall-star}
+@keyframes float-star{0%,100%{opacity:0;transform:translateY(10px) scale(.45)}50%{opacity:.9;transform:translateY(-9px) scale(1.05) rotate(25deg)}}
+@keyframes fall-star{0%{opacity:0;transform:translate(-4px,-22px) rotate(-20deg)}45%{opacity:.9}100%{opacity:0;transform:translate(7px,26px) rotate(65deg)}}
+#seasonHint{overflow-wrap:normal;text-wrap:balance}
+#seasonHint b{display:block}
+#seasonJump{min-width:115px}
+#seasonHero{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.season-sparks{display:none}}
+.navigation-fab {
+  position:fixed; z-index:1002; right:calc(16px + env(safe-area-inset-right));
+  bottom:calc(16px + env(safe-area-inset-bottom)); width:48px; height:48px;
+  display:grid; place-items:center; padding:0; border:1px solid rgba(255,255,255,.82);
+  border-radius:50%; color:#716579; background:rgba(255,253,249,.92);
+  box-shadow:0 7px 24px rgba(69,54,79,.18), inset 0 1px 0 rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(18px) saturate(145%); backdrop-filter:blur(18px) saturate(145%);
+  cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  opacity:1; visibility:visible; pointer-events:auto;
+  transition:opacity .18s ease, visibility .18s ease, transform .18s ease;
+}
+.navigation-fab svg { width:22px; height:22px; }
+.navigation-fab:active { transform:scale(.94); }
+.navigation-fab.is-open { opacity:0; visibility:hidden; pointer-events:none; transform:scale(.88); }
+#bottomNavigation{visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .18s,transform .18s,visibility .18s}
+#bottomNavigation.is-expanded{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#navigationToggle{z-index:18}
+.app:has(#homeSection.is-active){max-width:none;padding:0;--edge:max(17px,env(safe-area-inset-left),4vw);--start:calc(72px + env(safe-area-inset-top));background:radial-gradient(ellipse at 63% 61%,#ffe6dcaa,transparent 64%),#fff9f0}
+.app:has(#homeSection.is-active) .topbar{position:absolute;inset:env(safe-area-inset-top) var(--edge) auto;z-index:6;height:58px;margin:0}
+#homeSection{display:flex;flex-direction:column;position:relative;isolation:isolate;max-width:none;height:100vh;height:100dvh;min-height:530px;overflow:hidden;padding:var(--start) var(--edge) 0;align-items:stretch}
+#homeSection .greeting{margin:0;z-index:2;align-self:stretch}
+#homeSection :is(.eyebrow,.tiny-label){font-size:11px;color:#a87153;font-weight:700;letter-spacing:.02em;text-transform:none}
+#homeSection h1{font-size:clamp(20px,5.6vw,32px);margin:5px 0;line-height:1.16;letter-spacing:-.6px}
+#homeSection .greeting p,#companionMessage{font-size:clamp(11px,2.85vw,14px);line-height:1.43;color:#716675;margin:0}
+#homeSection .portrait{display:flex;flex:1;flex-direction:column;margin:clamp(12px,2.7vh,36px) 0 0;background:none}
+#homeSection .speech{padding:0;background:none;box-shadow:none;max-width:430px}
+#homeSection .speech:after,#companionTitle:after,#tapHint{display:none}
+#companionTitle{font-size:clamp(19px,4vw,26px);line-height:1.2;color:#cd2637;letter-spacing:-.45px;cursor:pointer;min-width:0}
+.companion-line{display:flex;align-items:center;gap:9px}
+#homeSection #bondButton{width:auto;max-width:68%;min-height:36px;margin:0;padding:0;cursor:pointer;color:#9d3054;flex-shrink:0}
+#bondName{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;background:#fbe4e9;border:1px solid #f4ccd5;font-size:clamp(11px,2.9vw,13px);line-height:1.3}
+#bondName:before{content:'♥';color:#cd3152}
+#bondButton:is(:hover,:focus-visible) #bondName{background:#ffd5df}
+#bondButton:active #bondName{background:#fbc3d1}
+#homeSection #talk{flex:1;height:auto;width:100vw;margin:0 calc(-1 * var(--edge));background:radial-gradient(ellipse closest-side,var(--mood-color),transparent)}
+#actorFrame{top:auto;margin:0;bottom:0;height:min(100%,133.33vw)}
+#homeSection .daily-panel{position:absolute;z-index:4;bottom:calc(9px + env(safe-area-inset-bottom));left:max(11px,env(safe-area-inset-left));padding:0;width:clamp(212px,57vw,275px);display:grid;gap:7px}
+#homeSection .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+#homeSection :is(.stat-card,.progress-tile){min-height:0;border-radius:14px;padding:10px 11px;margin:0;background:rgba(255,253,250,.72);border:1px solid #ffffffaa;box-shadow:0 4px 14px #563f5c0a;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);text-align:left;font-family:inherit}
+#homeSection button.stat-card{cursor:pointer}
+#homeSection .stat-head{font-size:10px;gap:4px;line-height:1.1}
+#homeSection .stat-icon{width:26px;height:26px;flex-shrink:0;border-radius:9px}
+#homeSection .stat-icon :is(img,svg){width:17px;height:17px}
+#homeSection .stat-icon img{width:24px;height:24px}
+#homeSection .stat-value{font-size:21px;margin:4px 0;line-height:1.1;color:var(--ink)}
+#homeSection .stat-caption,#homeMissionCount{font-size:9px;color:#706775;margin:0}
+#homeSection .progress-tile{display:grid;grid-template-columns:1fr auto;cursor:pointer;font-size:12px}
+#homeMissionPercent{grid-column:2;grid-row:1/3;align-self:center;font-size:16px}
+.progress-tile .progress-track{grid-column:1/-1;height:7px;margin:8px 0 0;background:#fff9;display:block}
+#homeMissionFill{display:block}
+#homeSection .primary-btn{width:fit-content;margin-left:8px;border-radius:14px;font-size:12px;padding:10px 14px;min-height:40px;box-shadow:0 3px 10px #60445212}
+#expandAeri{position:absolute;z-index:5;right:calc(20px + env(safe-area-inset-right));bottom:calc(74px + env(safe-area-inset-bottom));background:#fffaf3aa;border:1px solid #fff9;border-radius:50%;color:#726679;width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+@media(max-height:715px) and (orientation:portrait){
+ .app:has(#homeSection.is-active){--start:calc(58px + env(safe-area-inset-top))}
+ #homeSection .stat-caption,#greetingSubtitle{display:none}
+ #homeSection :is(.stat-card,.progress-tile){padding:6px 9px}
+ #homeSection .stat-value{margin:2px 0}
+ #homeSection .portrait{margin-top:10px}
+}
+@media(orientation:landscape) and (min-width:600px){
+ #homeSection{min-height:370px}
+ #homeSection .greeting,#homeSection .speech{width:38vw}
+ #homeSection #talk{position:absolute;right:0;top:55px;bottom:0;width:56%;height:auto;margin:0}
+ #homeSection .daily-panel{left:var(--edge);bottom:4vh;width:min(33vw,320px)}
+}
+@media(orientation:landscape) and (max-height:545px){
+ #homeSection .stats-grid,#greetingSubtitle{display:none}
+ #homeSection .portrait{margin-top:6px}
+ #homeSection h1,#companionTitle{font-size:18px}
+ #companionMessage{font-size:11px}
+ #homeSection .daily-panel{bottom:6px}
+}
+body.focus-aeri :is(.topbar,.navigation-fab,.bottom-nav),body.focus-aeri #homeSection :is(.speech,.greeting,.daily-panel){display:none}
+body.focus-aeri #homeSection{min-height:0;padding:0}
+body.focus-aeri #homeSection #talk{position:absolute;inset:0;width:100%;height:100%;margin:0}
+body.focus-aeri #actorFrame{height:100%}
+body.focus-aeri #expandAeri{top:calc(12px + env(safe-area-inset-top));bottom:auto}
+@media(prefers-reduced-motion:reduce){#bottomNavigation,.navigation-fab{transition:none}}
+#soundPanel label{display:flex;align-items:center;justify-content:space-between;min-height:38px;font-size:15px;font-weight:700;cursor:pointer}
+#soundPanel input{accent-color:#bc5036;margin:0}
+#soundPanel input[type=checkbox]{width:23px;height:23px}
+#soundPanel .volume{display:flex;align-items:center;gap:12px;margin:1px 0 8px}
+#soundPanel input[type=range]{width:100%;height:30px;padding:0;cursor:pointer}
+#soundPanel output{font-size:13px;min-width:42px;text-align:right;color:#80526a;font-weight:700}
+#soundPanel button{margin-top:7px;width:100%}
+#soundPanel button:disabled{opacity:.5}
+#soundStatus:empty{display:none}
+#companionMessage:has(+ #spokenLine:not([hidden])){display:none}
+#spokenLine{color:#78465e;font-size:clamp(11px,2.85vw,14px);line-height:1.43}
+#voiceControls{border-top:1px solid #ebdfdc;margin-top:18px;padding-top:12px}
+#voiceControls select{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #ead9dc;color:#633b51;background:#fffaf8;border-radius:12px}
+#voiceControls #voiceText{color:#7a4158;font-size:14px;margin:10px 0}
+#voiceControls p{margin:2px 0 10px;font-size:12px}
+</style></head>
+<body>
+<div class="app">
+<header class="topbar">
+<div class="brand"><img class="brand-logo" src="assets/Logo.png" alt="StreakMate logo"/><span>StreakMate</span></div><div class="currency-pill" aria-label="Hearts balance"><span aria-hidden="true">♥</span><strong id="heartsBalance">0</strong><small>Hearts</small></div>
+
+<button aria-current="false" id="settingsGear" aria-label="Settings" title="Settings" data-section-target="settings" type="button"><svg aria-hidden="true" class="nav-svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1 1.1.9-1.4 2.4-1.4-.6a8 8 0 0 1-1.6.9l-.2 1.5h-2.8l-.2-1.5a8 8 0 0 1-1.6-.9l-1.4.6-1.4-2.4 1.1-.9a7 7 0 0 1 0-1.9l-1.1-.9 1.4-2.4 1.4.6a8 8 0 0 1 1.6-.9l.2-1.5h2.8l.2 1.5a8 8 0 0 1 1.6.9l1.4-.6 1.4 2.4-1.1.9a7 7 0 0 1 0 1.8Z"></path></svg></button></header><main class="section-host" id="sectionHost"><section class="app-section is-active" data-app-section="home" id="homeSection">
+<button id="expandAeri" type="button" aria-label="Full screen companion" aria-pressed="false" title="Full screen companion"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+<section class="greeting"><div class="eyebrow" id="dateLabel">Your little daily ritual</div><h1 id="greetingTitle">A new day, a new chance.</h1><p id="greetingSubtitle">Small steps make a little magic add up.</p></section><div class="portrait"><div class="speech"><div class="tiny-label">Your companion</div>
+<div class="companion-line"><button id="companionTitle" type="button" aria-haspopup="dialog" title="Companion profile"></button>
+<button id="bondButton" type="button" aria-haspopup="dialog" aria-controls="bondDialog" title="Affection"><span id="bondName"></span></button></div>
+<div id="companionMessage" aria-live="polite"></div><div hidden id="spokenLine" aria-live="polite"></div>
+<span hidden id="moodLabel"></span></div>
+<button type="button" id="talk" aria-label="Talk to your companion. Tap the head or face, stroke the hair sideways, or hold and release."><span class="season-sparks" aria-hidden="true"></span><span id="actorFrame"><span id="actor"><img alt="" data-current-src="assets/characters/poses/pose-01.webp" id="companionArt" src="assets/characters/poses/pose-01.webp"/><img id="wink" alt="" hidden/><img id="closedEyes" alt="" hidden/><span id="blush" aria-hidden="true"></span></span></span><span id="sparkles" aria-hidden="true"></span><span id="tapHint" aria-hidden="true">✦ Tap or hold</span><span id="companionFallback" hidden>Companion image unavailable</span></button>
+</div>
+<div class="daily-panel">
+<div class="stats-grid">
+<button type="button" data-section-target="journey" class="card stat-card"><div class="stat-head"><span>Current streak</span><span class="stat-icon flame streak-logo-icon"><img src="assets/Logo.png" alt="StreakMate logo"/></span></div><div class="stat-value" id="currentStreak">0</div><div class="stat-caption" id="streakCaption">Days in a row</div></button>
+<button type="button" data-section-target="journey" class="card stat-card"><div class="stat-head"><span>Total days</span><span class="stat-icon days"><svg fill="none" stroke="currentColor" stroke-width="1.9" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="5"></rect><path d="M16 3v4M8 3v4M3 10h18M8 14l2 2 5-5"></path></svg></span></div><div class="stat-value" id="totalDays">0</div><div class="stat-caption">Check-ins completed</div></button>
+</div>
+<button class="progress-tile" data-section-target="missions" type="button"><b>Today’s progress</b><strong id="homeMissionPercent"></strong><span id="homeMissionCount"></span><span class="progress-track"><span class="progress-fill" id="homeMissionFill"></span></span></button>
+<button class="primary-btn" id="goMissionsBtn" type="button">View missions</button>
+<button class="primary-btn" id="checkinBtn" hidden>Check in today</button>
+</div></section><section class="app-section" data-app-section="missions" hidden="True" id="missionsSection">
+<section class="mission-layout">
+<article class="card section-card">
+<div class="section-head"><div><h3>Fixed Missions</h3><div class="section-sub">Recurring habits for your future days</div></div><button class="primary-btn small-btn" id="addFixedBtn" type="button">+ Add mission</button></div>
+<div class="mission-list" id="fixedMissionList"></div>
+<div class="empty-state" hidden="" id="fixedEmpty">No Fixed Missions yet. Add a recurring mission to begin.</div>
+</article>
+<article class="card section-card">
+<div class="section-head"><div><h3>Today’s Missions</h3><div class="section-sub" id="todayMissionDate"></div></div><span class="level-pill" id="todayProgressBadge">0 / 0</span></div>
+<div class="mission-progress"><div class="progress-track"><div class="progress-fill" id="missionProgressFill"></div></div><div class="section-sub" id="missionProgressText">0% complete</div></div>
+<div class="mission-list" id="todayMissionList"></div>
+<div class="empty-state" hidden="" id="todayEmpty">No missions for today. Add a Fixed Mission or a one-time mission.</div>
+<div class="mission-actions"><button class="secondary-btn" id="addDailyBtn" type="button">+ Add one-time mission</button><button class="secondary-btn" id="refreshMissionsBtn" type="button">Refresh</button></div>
+</article>
+<div hidden="" aria-hidden="true">
+<input id="dailyTargetDate" type="date"/>
+<div class="mission-list" id="dailyMissionList"></div>
+<div class="empty-state" id="dailyEmpty">No one-time missions for this date.</div>
+</div>
+</section>
+<div aria-labelledby="missionEditorTitle" aria-modal="true" class="modal-backdrop" id="missionEditorBackdrop" role="dialog">
+<div class="modal mission-editor"><h2 id="missionEditorTitle">Add mission</h2>
+<div class="settings-row"><label for="missionTitleInput">Title</label><input id="missionTitleInput" maxlength="100" placeholder="e.g. Study English"/></div>
+<div class="settings-row"><label for="missionDescriptionInput">Description (optional)</label><input id="missionDescriptionInput" maxlength="240" placeholder="A short note"/></div>
+<div class="settings-row" hidden="" id="missionDateRow"><label for="missionDateInput">Target date</label><input id="missionDateInput" type="date"/></div>
+<div class="modal-actions"><button class="secondary-btn" id="cancelMissionEdit" type="button">Cancel</button><button class="primary-btn" id="saveMissionEdit" type="button">Save mission</button></div>
+</div>
+</div>
+</section><section class="app-section" data-app-section="shop" hidden id="shopSection"><article class="card section-card outfit-shop-card">
+<div class="section-head"><div><h3>Shop</h3><div class="section-sub" id="shopSub">Tap a look to preview it</div></div><button id="openWardrobe" class="secondary-btn">Wardrobe →</button></div>
+<div class="shop-tabs"><button type="button" aria-pressed="true" id="looksTab">Outfits &amp; Freeze</button><button type="button" id="giftTab" aria-pressed="false">Gifts</button></div>
+<div id="giftPanel" hidden><div id="giftLimit"></div><div id="giftGrid"></div></div>
+<div id="looksPanel">
+<section id="seasonDeck" aria-label="Seasonal event">
+<header><h4 id="seasonName"></h4><span id="seasonTime"></span></header>
+<div id="seasonDates"></div>
+<div class="season-summary"><div><div id="seasonCount"></div>
+<progress id="seasonProgress" aria-label="Season progress"></progress>
+<div id="seasonHint"></div><button type="button" id="seasonJump" aria-controls="seasonList" aria-expanded="false">See rewards ↓</button></div>
+<button type="button" id="seasonHero" aria-label="Preview featured look"><img id="seasonArt" alt=""/></button></div>
+<div id="seasonList" hidden><p>Each day you check in counts, even after a break. Earned looks go straight to your wardrobe and stay yours. The count resets each season.</p><div id="seasonGrid"></div></div>
+</section><h4 id="weeklyTitle">Weekly shop</h4><div class="outfit-slot-note" id="outfitWeekLabel">This week · 3 slots</div>
+<div class="outfit-shop-grid" id="outfitShopGrid"></div>
+<article class="card section-card freeze-shop-card">
+<div class="section-head"><div><h3>Streak Freeze</h3><div class="section-sub">Protect your streak when you miss a day</div></div><span class="freeze-capacity"><span id="freezeCount">0</span> / 2</span></div>
+<div class="freeze-shop-row"><div class="freeze-icon" aria-hidden="true">❄</div><div class="freeze-shop-copy"><strong>Streak Freeze</strong><small>Automatically protects one missed calendar day.</small><small id="freezePurchaseStatus">Available: purchase one Freeze for 20 Hearts.</small><small>Price: 20 Hearts</small></div><button class="primary-btn small-btn" id="buyFreezeBtn" type="button">Buy · 20 Hearts</button></div>
+</article></div>
+</article>
+</section><section class="app-section" data-app-section="wardrobe" hidden id="wardrobeSection"><article class="card section-card outfit-inventory-card">
+<div class="section-head"><div><h3>Wardrobe</h3><div class="section-sub">Choose a look for your companion</div></div><span class="level-pill" id="outfitOwnedCount">0 owned</span></div>
+<div class="outfit-inventory-grid" id="outfitInventoryGrid"></div>
+<div class="empty-state" id="outfitInventoryEmpty"><b>Your collection starts here</b><p>Earn Hearts by completing missions, then pick your first outfit.</p><button class="primary-btn" id="browseShop">Browse shop →</button></div>
+</article>
+</section><section class="app-section" data-app-section="journey" hidden="True" id="journeySection"><section class="content-grid">
+<article class="card section-card">
+<div class="section-head"><div><h3>Your journey</h3><div class="section-sub" id="calendarHint">Every day is a new page.</div></div><div class="month-nav"><button aria-label="Previous month" id="prevMonth">‹</button><strong id="monthLabel">Month 2026</strong><button aria-label="Next month" id="nextMonth">›</button></div></div>
+<div aria-label="Monthly check-in calendar" class="calendar-grid" id="calendarGrid"></div>
+<div class="numbers" style="margin:16px 0"><div><strong id="journeyTotal"></strong>Total days</div><div><strong id="longestStreak"></strong>Personal best</div></div>
+<div class="calendar-legend"><span class="legend"><i class="dot"></i>Completed</span><span class="legend"><i class="dot protected"></i>Frozen</span><span class="legend"><i class="dot missed"></i>Missed</span><span class="legend"><i class="dot today"></i>Today</span><span class="month-total" id="monthTotal">0 check-ins</span></div>
+</article>
+<article class="card progress-card">
+<div class="progress-top"><h3>Next evolution</h3><span class="level-pill" id="levelPill">LEVEL 1</span></div>
+<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:8px"><strong id="progressCount" style="font:900 24px 'Trebuchet MS'">0 / 3</strong><span class="section-sub" id="progressPercent">0% there</span></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-labels"><span id="progressStart">Day 0</span><span id="progressEnd">Day 3</span></div>
+<div class="next-reward"><div class="reward-icon" id="rewardIcon">🌸</div><div class="reward-text"><strong id="rewardName">Cheerful expression</strong><span id="rewardSub">A brighter smile awaits</span></div></div>
+<div class="achievements"><div class="section-head"><h3>Little victories</h3><span class="section-sub">Your milestones</span></div><div class="achievement-list" id="achievementList"></div></div>
+</article>
+</section>
+<article class="card section-card history-card">
+<div class="section-head"><div><h3 id="historyTitle">Daily record</h3><div class="section-sub" id="historyStatus">Select a date to view its record.</div></div></div>
+<div class="mission-list" id="historyMissionList"></div>
+</article>
+</section><section class="app-section" data-app-section="settings" hidden="True" id="settingsSection"><div class="settings-page">
+<h1>Settings</h1>
+<article class="card section-card"><h2>Profile</h2>
+<div class="settings-row"><label for="nameInput">Your name</label><input id="nameInput" maxlength="24" placeholder="Your name"/></div>
+<div class="settings-row"><label for="companionInput">Companion name</label><input id="companionInput" maxlength="24" placeholder="Aeri"/></div>
+<button class="primary-btn" id="saveSettings">Save settings</button></article>
+<article class="card section-card" id="soundPanel"><h2>Sound</h2><label>Sound effects<input type="checkbox" id="effectsSwitch"></label>
+<div class="volume"><input type="range" min="0" max="100" value="50" aria-label="Sound effects volume" id="effectsVolume"><output for="effectsVolume" id="effectsVolumeValue"></output></div><label>Background music<input type="checkbox" id="musicSwitch"></label>
+<div class="volume"><input type="range" min="0" max="100" value="25" aria-label="Background music volume" id="musicVolume"><output for="musicVolume" id="musicVolumeValue"></output></div><button type="button" id="previewSound" class="secondary-btn">♪ Preview check-in sound</button><div id="voiceControls"><label>Aeri voice<input type="checkbox" id="voiceSwitch"></label>
+<div class="volume"><input type="range" min="0" max="100" aria-label="Voice volume" id="voiceVolume"><output for="voiceVolume" id="voiceVolumeValue"></output></div>
+<label>Extra teasing<input type="checkbox" id="teasing"></label><p>Add two playful replies to cheek and double taps.</p>
+<label for="voiceChoice">Voice samples</label><select id="voiceChoice"></select>
+<p id="voiceText"></p><button id="voicePreview" type="button" class="secondary-btn">▶ Preview voice</button></div><p id="soundStatus" role="status"></p></article>
+<article class="card section-card"><label id="motionRow" for="motionSwitch">Companion motion<input type="checkbox" id="motionSwitch" aria-describedby="motionHint" checked/></label><p id="motionHint"></p><details id="gestureHelp"><summary>How to interact</summary><ul>
+<li>Tap the hair or cheek for different reactions.</li>
+<li>Stroke across the hair from side to side.</li>
+<li>Hold until the heart appears, then release for a hug.</li>
+<li>Tap twice for a secret handshake or four times quickly for a playful reply.</li>
+<li>The first three interactions each day earn one Affection each. You can keep playing after that.</li>
+</ul></details></article>
+<article class="card section-card"><h2>Backup &amp; restore</h2><p>Your progress stays in this browser. Export a copy before switching devices. Importing replaces your current data.</p>
+<div class="settings-actions"><button class="secondary-btn" id="exportBtn">Export JSON</button><button class="secondary-btn" id="importBtn">Import JSON</button><input accept="application/json,.json" class="hidden-file" id="importFile" type="file"/></div></article>
+<article class="card section-card"><h2>App &amp; data</h2><p>StreakMate v5.6.0</p>
+<div class="settings-actions"><button class="secondary-btn" id="pwaInfoBtn">Offline info</button><button class="secondary-btn danger" id="resetBtn">Reset all data</button></div></article>
+</div></section></main>
+<dialog id="profileDialog" aria-labelledby="profileName">
+<form method="dialog"><button aria-label="Close profile">×</button></form>
+<img id="profileAvatar" alt=""/><h2 id="profileName"></h2>
+<span id="profileMood"></span> · <span id="profileLevel"></span>
+<progress id="profileBar" max="1" aria-label="Affection progress"></progress>
+<div id="profilePoints"></div>
+<div class="profile-stats"><div><b id="together"></b><span id="dayUnit">Days</span></div><div><b id="touches"></b>Taps</div><div><b id="received"></b>Gifts</div></div>
+<div id="profileSince"></div>
+<div class="profile-actions"><button class="secondary-btn" id="profileDetails">Affection</button><button class="primary-btn" id="profileGifts">Give a gift</button></div>
+<h3>Next streak reward</h3><div id="profileReward"></div>
+<h3>Our memories</h3><ul id="memories"></ul>
+</dialog>
+<dialog id="giftConfirm" aria-labelledby="giftName">
+<div id="giftIcon"></div><h2 id="giftName"></h2><p id="giftSummary"></p><p id="giftAfter"></p>
+<div class="profile-actions"><button autofocus class="secondary-btn" id="cancelGift">Cancel</button><button class="primary-btn" id="sendGift"></button></div>
+</dialog>
+<dialog id="bondDialog" aria-labelledby="bondTitle">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="bondTitle">Affection</h2>
+<strong id="bondTotal"></strong><p id="bondNext"></p>
+<h3>Today’s points</h3>
+<dl><dt>First visit</dt><dd id="bondVisit"></dd><dt>Completed missions</dt><dd id="bondMissions"></dd><dt>Companion taps</dt><dd id="bondTaps"></dd><dt>Gifts</dt><dd id="bondGifts"></dd><dt>Check-in</dt><dd id="bondCheck"></dd></dl>
+<h3>Milestone bonus · All time</h3><p id="bondMilestones"></p>
+<h3>Bond levels</h3><ol id="bondLevels"></ol><p>Affection stays with you if your streak ends. It’s separate from Hearts.</p>
+</dialog>
+<dialog id="look" aria-labelledby="lookName"><form method="dialog"><button aria-label="Close preview">×</button></form>
+<h2 id="lookName"></h2><div id="previewStage"><span class="season-sparks" aria-hidden="true"></span><img id="lookImage" alt=""/></div><p id="lookInfo"></p><button class="primary-btn" id="lookAction"></button></dialog><button aria-label="Open navigation menu" aria-controls="bottomNavigation" aria-expanded="false" class="navigation-fab" id="navigationToggle" type="button">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+</button><nav aria-label="Main navigation" class="bottom-nav" id="bottomNavigation"><button aria-current="page" class="nav-item active" data-section-target="home" type="button"><svg aria-hidden="true" class="nav-svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-5.5v-6.5h-4V21H4.5a1 1 0 0 1-1-1z"></path></svg><span class="nav-label">Home</span></button><button aria-current="false" class="nav-item" data-section-target="missions" type="button"><svg aria-hidden="true" class="nav-svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="3" width="16" x="4" y="3.5"></rect><path d="M8 8h8M8 12h8M8 16h4"></path><path d="m7.5 1.8 1.5 2M16.5 1.8l-1.5 2"></path></svg><span class="nav-label">Missions</span></button><button class="nav-item" type="button" data-section-target="shop"><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h14l2 14H3L5 7z M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="nav-label">Shop</span></button><button class="nav-item" type="button" data-section-target="wardrobe"><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 6a3 3 0 1 1 4 2.8L12 10v1l9 6v2H3v-2l9-6"/></svg><span class="nav-label">Wardrobe</span></button><button aria-current="false" class="nav-item" data-section-target="journey" type="button"><svg aria-hidden="true" class="nav-svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="17" rx="3" width="18" x="3" y="4.5"></rect><path d="M7.5 2.5v4M16.5 2.5v4M3 9.5h18M7.5 13h3M7.5 17h2M14 13h2.5M14 17h2.5"></path></svg><span class="nav-label">Journey</span></button></nav>
+</div>
+<div aria-labelledby="modalTitle" aria-modal="true" class="modal-backdrop" id="modalBackdrop" role="dialog"><div class="modal"><span class="big-emoji" id="modalEmoji">✨</span><h2 id="modalTitle">A new day, completed!</h2><p id="modalMessage">You showed up for yourself today. That matters.</p><div class="modal-actions"><button class="primary-btn" id="modalClose">Keep going</button></div></div></div>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+'use strict';
+const STORAGE_KEY='streakmate.v2';
+const LEGACY_STORAGE_KEY='streakmate.v1';
+const SCHEMA_VERSION=4;
+const MILESTONES=[{day:7,name:'First Bloom',short:'First Bloom',emoji:'🌸',sub:'Seven days of showing up. Your first special form has arrived.',image:'assets/characters/milestones/day-07.webp'},{day:15,name:'Growing Grace',short:'Growing Grace',emoji:'🦋',sub:'Fifteen days of steady progress and growing confidence.',image:'assets/characters/milestones/day-15.webp'},{day:30,name:'A Month of Magic',short:'Month of Magic',emoji:'🌙',sub:'Thirty days of consistency. A month of promises kept.',image:'assets/characters/milestones/day-30.webp'},{day:60,name:'Steadfast Spirit',short:'Steadfast Spirit',emoji:'💎',sub:'Sixty days of dedication have made your resolve shine.',image:'assets/characters/milestones/day-60.webp'},{day:100,name:'Century of Courage',short:'Century of Courage',emoji:'👑',sub:'One hundred days of effort. A remarkable achievement.',image:'assets/characters/milestones/day-100.webp'},{day:120,name:'Radiant Resolve',short:'Radiant Resolve',emoji:'✨',sub:'One hundred and twenty days of lasting commitment.',image:'assets/characters/milestones/day-120.webp'},{day:150,name:'Legendary Companion',short:'Legendary Companion',emoji:'🏆',sub:'One hundred and fifty days. Your dedication is legendary.',image:'assets/characters/milestones/day-150.webp'}];
+const $=id=>document.getElementById(id);
+const localDate=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parseDate(s);d.setDate(d.getDate()+n);return localDate(d)};
+const diffDays=(a,b)=>Math.round((parseDate(b)-parseDate(a))/86400000);
+const sortedUnique=a=>[...new Set(a)].filter(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(parseDate(x))&&localDate(parseDate(x))===x).sort();
+
+/* Phase 3.3 — versioned data model and persistence boundary. */
+// Gift rules
+const gifts=[
+ {id:'flower',icon:'🌷',name:'Flower',cost:5,xp:3,line:'A tulip! I’ll keep it by my window.'},
+ {id:'coffee',icon:'☕',name:'Coffee',cost:10,xp:6,line:'Mmm, that smells wonderful. Coffee break together?'},
+ {id:'cake',icon:'🍰',name:'Strawberry Cake',cost:15,xp:10,line:'You remembered the strawberries! The first bite is yours.'},
+ {id:'novel',icon:'📖',name:'Novel',cost:20,xp:14,line:'Just one more chapter, I promise. Want to read with me?'},
+ {id:'bear',icon:'🧸',name:'Teddy Bear',cost:30,xp:22,line:'So soft! Our little reading corner has a new friend.'},
+ {id:'bouquet',icon:'💐',name:'Bouquet',cost:50,xp:40,line:'All these flowers for me? You just made my whole week!'}
+];
+function findGift(id){return gifts.find(g=>g.id===id)}
+function giftCount(d,date){return (d.giftHistory||[]).filter(g=>g.date===date).length}
+function validateGifts(d){
+ if(d.extraTaps!==undefined&&(!Number.isSafeInteger(d.extraTaps)||d.extraTaps<0))throw Error('Invalid interaction count.');
+ if(d.giftHistory===undefined)return;
+ if(!Array.isArray(d.giftHistory))throw Error('Invalid gift history.');
+ const totals=new Map();
+ for(const g of d.giftHistory){
+  if(!g||!findGift(g.id)||!validDate(g.date))throw Error('Invalid gift entry.');
+  const count=(totals.get(g.date)||0)+1;
+  if(count>3)throw Error('Too many gifts on one day.');
+  totals.set(g.date,count);
+ }
+}
+function applyGift(d,id,date){
+ const gift=findGift(id);
+ if(!gift||!validDate(date))throw Error('Invalid gift.');
+ if(giftCount(d,date)>=3)throw Error('Three gifts already sent today.');
+ if(d.economy.hearts<gift.cost)throw Error('Not enough Hearts.');
+ d.economy.hearts-=gift.cost;
+ d.giftHistory??=[];
+ d.giftHistory.push({id,date});
+}
+// End gift rules
+function defaultData(){return {schemaVersion:SCHEMA_VERSION,economy:{hearts:0,rewards:[],freezeInventory:0,freezePurchases:[],protectedDates:[],missedDates:[]},outfits:{catalog:[],listings:[],owned:[],equippedOutfitId:null,purchases:[]},missions:{fixedTemplates:[],dailyMissions:[],instances:{},snapshots:{}},checkIns:{dates:[]},stats:{currentStreak:0,longestStreak:0,totalCheckedInDays:0},milestones:{unlockedDays:[]},settings:{userName:'',companionName:'Aeri'}}}
+function clone(value){return JSON.parse(JSON.stringify(value))}
+function isPlainObject(value){return !!value&&typeof value==='object'&&!Array.isArray(value)}
+function validDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!isNaN(parseDate(value))&&localDate(parseDate(value))===value}
+function validateMissionRecord(record,kind){
+ if(!isPlainObject(record)||typeof record.id!=='string'||!record.id.trim()||typeof record.title!=='string'||!record.title.trim())throw Error(`Invalid ${kind} record.`);
+ if(record.description!==undefined&&typeof record.description!=='string')throw Error(`Invalid ${kind} description.`);
+ if(record.createdAt!==undefined&&typeof record.createdAt!=='string')throw Error(`Invalid ${kind} creation timestamp.`);
+ if(kind==='Fixed Mission Template'){
+  if(typeof record.active!=='boolean'||!Number.isFinite(record.order))throw Error('Invalid Fixed Mission Template status or order.');
+  if(record.updatedAt!==undefined&&typeof record.updatedAt!=='string')throw Error('Invalid Fixed Mission Template update timestamp.');
+ }else if(!validDate(record.targetDate))throw Error('Invalid Daily Mission target date.');
+}
+function validateData(value){
+ if(!isPlainObject(value)||value.schemaVersion!==SCHEMA_VERSION)throw Error('Unsupported or missing data schema version.');
+ const required=['missions','checkIns','stats','milestones','settings'];if(required.some(k=>!isPlainObject(value[k])))throw Error('The application data structure is incomplete.');
+ const m=value.missions;if(!Array.isArray(m.fixedTemplates)||!Array.isArray(m.dailyMissions)||!isPlainObject(m.instances)||!isPlainObject(m.snapshots))throw Error('Invalid mission collections.');
+ const ids=new Set();
+ for(const x of m.fixedTemplates){validateMissionRecord(x,'Fixed Mission Template');if(ids.has(x.id))throw Error('Duplicate mission ID.');ids.add(x.id)}
+ for(const x of m.dailyMissions){validateMissionRecord(x,'Daily Mission');if(ids.has(x.id))throw Error('Duplicate mission ID.');ids.add(x.id)}
+ for(const collection of ['instances','snapshots'])for(const [date,entry] of Object.entries(m[collection])){
+  if(!validDate(date)||!isPlainObject(entry)||entry.date!==date||!Array.isArray(entry.items))throw Error(`Invalid ${collection} entry.`);
+  if(collection==='instances'&&typeof entry.locked!=='boolean')throw Error('Invalid daily instance lock state.');
+  for(const item of entry.items){if(!isPlainObject(item)||typeof item.id!=='string'||typeof item.missionId!=='string'||typeof item.title!=='string'||!['fixed','daily'].includes(item.sourceType)||typeof item.completed!=='boolean'||typeof item.active!=='boolean'||!Number.isFinite(item.order))throw Error('Invalid daily mission snapshot item.');if(item.description!==undefined&&typeof item.description!=='string')throw Error('Invalid daily mission snapshot description.')}
+ }
+ if(!Array.isArray(value.checkIns.dates)||value.checkIns.dates.some(d=>!validDate(d))||new Set(value.checkIns.dates).size!==value.checkIns.dates.length)throw Error('Invalid check-in history.');
+ if(!Number.isFinite(value.stats.currentStreak)||value.stats.currentStreak<0||!Number.isFinite(value.stats.longestStreak)||value.stats.longestStreak<0||!Number.isFinite(value.stats.totalCheckedInDays)||value.stats.totalCheckedInDays<0)throw Error('Invalid streak statistics.');
+ if(!Array.isArray(value.milestones.unlockedDays)||value.milestones.unlockedDays.some(n=>!Number.isInteger(n)||n<=0)||new Set(value.milestones.unlockedDays).size!==value.milestones.unlockedDays.length)throw Error('Invalid milestone unlock records.');
+ if(typeof value.settings.userName!=='string'||typeof value.settings.companionName!=='string')throw Error('Invalid user settings.');
+ validateGifts(value);
+ if(value.companionDays!==undefined&&(!isPlainObject(value.companionDays)||Object.entries(value.companionDays).some(([date,taps])=>!validDate(date)||!Number.isInteger(taps)||taps<0||taps>3)))throw Error('Invalid companion history.');
+ const e=value.economy;
+ if(!isPlainObject(e)||!Number.isInteger(e.hearts)||e.hearts<0||!Number.isInteger(e.freezeInventory)||e.freezeInventory<0||e.freezeInventory>2||!Array.isArray(e.rewards)||!Array.isArray(e.freezePurchases)||!Array.isArray(e.protectedDates)||!Array.isArray(e.missedDates))throw Error('Invalid Hearts or Streak Freeze data.');
+ const rewardKeys=new Set();
+ for(const r of e.rewards){if(!isPlainObject(r)||!validDate(r.date)||typeof r.missionInstanceId!=='string'||!r.missionInstanceId||r.amount!==2||typeof r.id!=='string'||r.identity!==`${r.date}|${r.missionInstanceId}`)throw Error('Invalid Hearts reward ledger entry.');const key=r.date+'|'+r.missionInstanceId;if(rewardKeys.has(key))throw Error('Duplicate Hearts reward entry.');rewardKeys.add(key);}
+ for(const p of e.freezePurchases){if(!isPlainObject(p)||!validDate(p.date)||p.cost!==20||p.quantity!==1||typeof p.id!=='string')throw Error('Invalid Streak Freeze purchase record.');}
+ if(e.missedDates.some(d=>!validDate(d))||new Set(e.missedDates).size!==e.missedDates.length||e.missedDates.some(d=>e.protectedDates.some(p=>p.date===d)))throw Error('Invalid missed-date records.');
+ const protectedSet=new Set();
+ for(const d of e.protectedDates){if(!isPlainObject(d)||!validDate(d.date)||d.status!=='protected'||d.freezeConsumed!==1||protectedSet.has(d.date)||value.checkIns.dates.includes(d.date)||e.missedDates.includes(d.date))throw Error('Invalid protected-date record.');protectedSet.add(d.date);}
+ const o=value.outfits;
+ if(!isPlainObject(o)||!Array.isArray(o.catalog)||!Array.isArray(o.listings)||!Array.isArray(o.owned)||!Array.isArray(o.purchases)||(o.equippedOutfitId!==null&&typeof o.equippedOutfitId!=='string'))throw Error('Invalid Outfit data.');
+ const catalogIds=new Set();
+ for(const item of o.catalog){
+  if(!isPlainObject(item)||typeof item.outfitId!=='string'||!item.outfitId.trim()||catalogIds.has(item.outfitId)||typeof item.outfitName!=='string'||!Number.isFinite(item.price)||item.price!==30||typeof item.imagePath!=='string'||typeof item.isAvailable!=='boolean'||!/^\d{4}-W\d{2}$/.test(item.availabilityWeek))throw Error('Invalid Outfit Catalog entry.');
+  if(item.thumbnailPath!==undefined&&typeof item.thumbnailPath!=='string')throw Error('Invalid Outfit thumbnail path.');
+  catalogIds.add(item.outfitId);
+ }
+const listingIds = new Set();
+for (const l of o.listings) {
+  const listingKey = `${l.availabilityWeek}|${l.outfitId}`;
+  if (
+    !isPlainObject(l) ||
+    typeof l.outfitId !== 'string' ||
+    !/^\d{4}-W\d{2}$/.test(l.availabilityWeek) ||
+    !Number.isInteger(l.slot) ||
+    l.slot < 1 ||
+    l.slot > 3 ||
+    listingIds.has(listingKey)
+  ) {
+    throw Error('Invalid weekly Outfit listing.');
+  }
+  listingIds.add(listingKey);
+}
+ const ownedIds=new Set();
+ for(const id of o.owned){if(typeof id!=='string'||!catalogIds.has(id)||ownedIds.has(id))throw Error('Invalid Outfit ownership record.');ownedIds.add(id);}
+if (o.equippedOutfitId !== null && !ownedIds.has(o.equippedOutfitId)) {
+  o.equippedOutfitId = null;
+}
+ const purchaseIds=new Set();
+ for(const p of o.purchases){if(!isPlainObject(p)||typeof p.outfitId!=='string'||!ownedIds.has(p.outfitId)||p.cost!==30||!validDate(p.date)||purchaseIds.has(p.outfitId))throw Error('Invalid Outfit purchase record.');purchaseIds.add(p.outfitId);}
+ return true;
+}
+function fromLegacyV1(x){
+ if(!isPlainObject(x)||!Array.isArray(x.dates))throw Error('The v1 data structure is invalid.');
+ const dates=sortedUnique(x.dates);if(dates.length!==x.dates.length||x.dates.some(d=>!validDate(d)))throw Error('The v1 check-in history contains invalid dates.');
+ if(x.longest!==undefined&&(!Number.isFinite(x.longest)||x.longest<0))throw Error('The v1 longest streak value is invalid.');
+ if(x.unlocked!==undefined&&(!Array.isArray(x.unlocked)||x.unlocked.some(n=>!Number.isInteger(n)||n<=0)))throw Error('The v1 milestone data is invalid.');
+ if(x.settings!==undefined&&!isPlainObject(x.settings))throw Error('The v1 settings are invalid.');
+ const out=defaultData();out.checkIns.dates=dates;out.stats.longestStreak=Math.max(0,x.longest||0);out.milestones.unlockedDays=[...new Set(x.unlocked||[])].sort((a,b)=>a-b);
+ out.settings={userName:typeof x.settings?.userName==='string'?x.settings.userName:'',companionName:typeof x.settings?.companionName==='string'&&x.settings.companionName?x.settings.companionName:'Aeri'};
+ return out;
+}
+const StorageRepository={
+ load(){
+  let rawV2,rawV1;try{rawV2=localStorage.getItem(STORAGE_KEY);rawV1=localStorage.getItem(LEGACY_STORAGE_KEY)}catch(e){throw Error('StreakMate cannot access local storage. Your data has not been changed.')}
+  if(rawV2!==null){let parsed;try{parsed=JSON.parse(rawV2);if(parsed?.schemaVersion===2){parsed=migrateV2(parsed);localStorage.setItem(STORAGE_KEY,JSON.stringify(parsed));}else if(parsed?.schemaVersion===3){parsed=migrateV3(parsed);localStorage.setItem(STORAGE_KEY,JSON.stringify(parsed));}validateData(parsed)}catch(e){throw Error(`Existing application data could not be loaded safely: ${e.message}. The stored data was left untouched.`)}return parsed}
+  if(rawV1!==null){let migrated;try{migrated=fromLegacyV1(JSON.parse(rawV1));validateData(migrated);localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));}catch(e){throw Error(`Migration from v1 failed: ${e.message}. Your original v1 data was preserved; no default data was written.`)}return migrated}
+  const fresh=defaultData();this.save(fresh);return fresh;
+ },
+ save(value){validateData(value);localStorage.setItem(STORAGE_KEY,JSON.stringify(value));return true},
+ validate:validateData,
+ migrate(value){const migrated=fromLegacyV1(value);validateData(migrated);return migrated},
+ export(value){validateData(value);return {format:'streakmate-backup',version:4,schemaVersion:SCHEMA_VERSION,exportedAt:new Date().toISOString(),data:clone(value)}},
+ import(parsed){
+  if(!isPlainObject(parsed))throw Error('Backup must be a JSON object.');
+  if(parsed.format==='streakmate-backup'&&parsed.version===4&&parsed.schemaVersion===SCHEMA_VERSION&&isPlainObject(parsed.data)){validateData(parsed.data);return clone(parsed.data)}
+  if(parsed.format==='streakmate-backup'&&parsed.version===3&&parsed.schemaVersion===3&&isPlainObject(parsed.data))return migrateV3(parsed.data);
+  if(parsed.format==='streakmate-backup'&&parsed.version===2&&parsed.schemaVersion===2&&isPlainObject(parsed.data))return migrateV2(parsed.data);
+  if(parsed.schemaVersion===SCHEMA_VERSION){validateData(parsed);return clone(parsed)}
+  if(parsed.schemaVersion===3)return migrateV3(parsed);
+  if(parsed.schemaVersion===2)return migrateV2(parsed);
+  if((parsed.version===1||parsed.version===undefined)&&Array.isArray(parsed.dates))return this.migrate(parsed);
+  throw Error('Unsupported backup format or schema version.');
+ }
+};
+function migrateV2(value){
+ if(!isPlainObject(value)||value.schemaVersion!==2)throw Error('The v2 data structure is invalid.');
+ const out=clone(value);out.schemaVersion=3;
+ out.economy={hearts:0,rewards:[],freezeInventory:0,freezePurchases:[],protectedDates:[],missedDates:[]};
+ return migrateV3(out);
+}
+function migrateV3(value){
+ if(!isPlainObject(value)||value.schemaVersion!==3)throw Error('The v3 data structure is invalid.');
+ const out=clone(value);out.schemaVersion=SCHEMA_VERSION;
+ out.outfits={catalog:[],listings:[],owned:[],equippedOutfitId:null,purchases:[]};
+ validateData(out);return out;
+}
+function attachLegacyAccessors(value){
+ Object.defineProperties(value,{dates:{configurable:true,enumerable:false,get(){return this.checkIns.dates},set(v){this.checkIns.dates=v}},longest:{configurable:true,enumerable:false,get(){return this.stats.longestStreak},set(v){this.stats.longestStreak=v}},unlocked:{configurable:true,enumerable:false,get(){return this.milestones.unlockedDays},set(v){this.milestones.unlockedDays=v}}});return value;
+}
+let data,storageWritable=true,storageLoadError=null;
+try{data=attachLegacyAccessors(StorageRepository.load())}
+catch(error){
+ storageWritable=false;storageLoadError=error.message;data=attachLegacyAccessors(defaultData());
+ alert(`${error.message}\n\nStreakMate opened in temporary mode. Existing stored data has not been changed; changes in this session cannot be saved.`);
+}
+let calendarDate=new Date(),selectedDay=null;
+function save(){
+ if(!storageWritable)return false;
+ try{StorageRepository.save(data);storageLoadError=null;return true}
+ catch(error){storageLoadError=error.message;toast(`Could not save changes: ${error.message}`);return false}
+}
+function persistMutation(mutator){
+ const before=clone(data);
+ try{
+  mutator();
+  if(!save()){
+   data=attachLegacyAccessors(before);
+   stats=calculate();
+   return false;
+  }
+  return true;
+ }catch(error){
+  data=attachLegacyAccessors(before);
+  stats=calculate();
+  toast(`Could not apply changes: ${error.message}`);
+  return false;
+ }
+}
+/* Phase 3.10 — Mission domain interactions restored against the existing v2 schema. */
+let missionEditorType='fixed',missionEditingId=null;
+const missionId=()=>`mission-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;
+const missionDate=()=>$('dailyTargetDate')?.value||localDate();
+function missionSnapshotItem(source,sourceType,previous){
+ return {id:previous?.id||missionId(),missionId:source.id,sourceType,title:source.title,description:source.description||'',completed:previous?.completed===true,active:sourceType==='fixed'?source.active!==false:true,order:Number.isFinite(source.order)?source.order:0};
+}
+function buildDailyInstanceItems(date){
+ const missions=data.missions;
+ const fixed=[...missions.fixedTemplates].filter(x=>x.active===true).sort((a,b)=>a.order-b.order);
+ const daily=missions.dailyMissions.filter(x=>x.targetDate===date).sort((a,b)=>(a.order||0)-(b.order||0));
+ let order=0;
+ return [
+  ...fixed.map(x=>({...missionSnapshotItem(x,'fixed'),order:order++})),
+  ...daily.map(x=>({...missionSnapshotItem(x,'daily'),order:order++}))
+ ];
+}
+function syncDailyInstance(date){
+ if(!validDate(date))throw Error('A valid mission date is required.');
+ const missions=data.missions;
+ const existing=missions.instances[date];
+ if(existing){
+  // The current day's instance must contain every currently active Fixed Mission.
+  // This also repairs instances created by earlier versions that were missing them.
+  // Existing item snapshots and completion states are retained; only missing active
+  // templates are added, and previously present fixed items are re-enabled if their
+  // template is active again. Checked-in/locked dates remain immutable.
+  if(date===localDate()&&!existing.locked&&!data.dates.includes(date)){
+   const activeFixed=[...missions.fixedTemplates]
+    .filter(template=>template.active===true)
+    .sort((a,b)=>(a.order||0)-(b.order||0));
+   const missing=activeFixed.filter(template=>
+    !existing.items.some(item=>item.sourceType==='fixed'&&item.missionId===template.id)
+   );
+   const reactivatable=activeFixed.filter(template=>
+    existing.items.some(item=>item.sourceType==='fixed'&&item.missionId===template.id&&item.active!==true)
+   );
+   if(missing.length||reactivatable.length){
+    persistMutation(()=>{
+     const current=missions.instances[date];
+     if(!current||current.locked||data.dates.includes(date))return;
+     current.items.forEach(item=>{
+      if(item.sourceType==='fixed'&&activeFixed.some(template=>template.id===item.missionId)){
+       item.active=true;
+      }
+     });
+     const additions=missing.map(template=>missionSnapshotItem(template,'fixed'));
+     if(additions.length){
+      const ordered=current.items.slice().sort((a,b)=>(a.order||0)-(b.order||0));
+      const firstDailyIndex=ordered.findIndex(item=>item.sourceType==='daily');
+      const insertionIndex=firstDailyIndex<0?ordered.length:firstDailyIndex;
+      ordered.splice(insertionIndex,0,...additions);
+      ordered.forEach((item,index)=>item.order=index);
+      current.items=ordered;
+     }
+    });
+   }
+   return data.missions.instances[date]||existing;
+  }
+  return existing;
+ }
+ const snapshot=missions.snapshots[date];
+ if(snapshot){
+  const restored={date,locked:true,items:clone(snapshot.items)};
+  missions.instances[date]=restored;
+  return restored;
+ }
+ const alreadyChecked=data.dates.includes(date);
+ const instance={date,locked:alreadyChecked,items:[]};
+ if(!alreadyChecked)instance.items=buildDailyInstanceItems(date);
+ missions.instances[date]=instance;
+ return instance;
+}
+function ensureDailyInstance(date=localDate()){
+ return syncDailyInstance(date);
+}
+function missionElement(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
+function missionButton(label,action,disabled=false,ariaLabel=label){const b=missionElement('button','',label);b.type='button';b.disabled=disabled;b.setAttribute('aria-label',ariaLabel);b.addEventListener('click',action);return b;}
+function openMissionEditor(type='fixed',id=null){
+ missionEditorType=type;missionEditingId=id;
+ const source=type==='fixed'?data.missions.fixedTemplates:data.missions.dailyMissions;
+ const record=id?source.find(x=>x.id===id):null;
+ if(id&&!record){toast('This mission no longer exists.');return;}
+ $('missionEditorTitle').textContent=record?`Edit ${type==='fixed'?'Fixed':'One-time'} Mission`:`Add ${type==='fixed'?'Fixed':'One-time'} Mission`;
+ $('missionTitleInput').value=record?.title||'';
+ $('missionDescriptionInput').value=record?.description||'';
+ $('missionDateRow').hidden=type!=='daily';
+ $('missionDateInput').value=record?.targetDate||missionDate();
+ $('missionEditorBackdrop').classList.add('show');
+ $('missionTitleInput').focus();
+}
+function closeMissionEditor(){ $('missionEditorBackdrop').classList.remove('show');missionEditingId=null; }
+function saveMissionEditor(){
+ const title=$('missionTitleInput').value.trim(),description=$('missionDescriptionInput').value.trim();
+ if(!title){toast('Enter a mission title first.');$('missionTitleInput').focus();return false;}
+ if(title.length>100||description.length>240){toast('The mission title or description is too long.');return false;}
+ const now=new Date().toISOString(),wasEditing=!!missionEditingId;
+ let targetDate=null;
+ if(missionEditorType==='daily'){
+  targetDate=$('missionDateInput').value;
+  if(!validDate(targetDate)){toast('Select a valid target date.');$('missionDateInput').focus();return false;}
+  if(targetDate<localDate()){toast('Historical Daily Missions cannot be edited.');return false;}
+  if(data.dates.includes(targetDate)||data.missions.instances[targetDate]?.locked){toast('Missions for a checked-in date are locked.');return false;}
+  if(missionEditingId){
+   const existing=data.missions.dailyMissions.find(x=>x.id===missionEditingId);
+   if(!existing){toast('This mission no longer exists.');return false;}
+   if(existing.targetDate<localDate()){toast('Historical Daily Missions cannot be edited.');return false;}
+   if(data.dates.includes(existing.targetDate)||data.missions.instances[existing.targetDate]?.locked){toast('Missions for a checked-in date are locked.');return false;}
+  }
+ }
+ const ok=persistMutation(()=>{
+  if(missionEditorType==='fixed'){
+   const list=data.missions.fixedTemplates;
+   if(missionEditingId){
+    const record=list.find(x=>x.id===missionEditingId);if(!record)throw Error('This mission no longer exists.');
+    record.title=title;record.description=description;record.updatedAt=now;
+   }else list.push({id:missionId(),title,description,active:true,order:list.length?Math.max(...list.map(x=>x.order))+1:0,createdAt:now,updatedAt:now});
+  }else{
+   const list=data.missions.dailyMissions;
+   if(missionEditingId){
+    const record=list.find(x=>x.id===missionEditingId);if(!record)throw Error('This mission no longer exists.');
+    const previousTargetDate=record.targetDate;
+    record.title=title;record.description=description;record.targetDate=targetDate;record.updatedAt=now;
+    const previousInstance=data.missions.instances[previousTargetDate];
+    if(previousInstance&&!previousInstance.locked&&!data.dates.includes(previousTargetDate)&&previousTargetDate!==targetDate){
+     previousInstance.items=previousInstance.items.filter(item=>item.missionId!==record.id);
+    }
+    const targetInstance=data.missions.instances[targetDate];
+    if(targetInstance&&!targetInstance.locked&&!data.dates.includes(targetDate)){
+     const targetItem=targetInstance.items.find(item=>item.missionId===record.id);
+     if(targetItem){targetItem.title=title;targetItem.description=description;}
+     else{
+      const nextOrder=targetInstance.items.length?Math.max(...targetInstance.items.map(item=>item.order))+1:0;
+      targetInstance.items.push({...missionSnapshotItem(record,'daily'),order:nextOrder});
+     }
+    }else if(targetDate===localDate()&&!data.dates.includes(targetDate)){
+     const instance=ensureDailyInstance(targetDate);
+     if(!instance.items.some(item=>item.missionId===record.id)){
+      const nextOrder=instance.items.length?Math.max(...instance.items.map(item=>item.order))+1:0;
+      instance.items.push({...missionSnapshotItem(record,'daily'),order:nextOrder});
+     }
+    }
+   }else{
+    const record={id:missionId(),title,description,targetDate,order:list.filter(x=>x.targetDate===targetDate).length,createdAt:now,updatedAt:now};
+    list.push(record);
+    // A one-time mission assigned to today must also appear in the already
+    // initialized Today's Missions instance immediately.
+    if(targetDate===localDate()&&!data.dates.includes(targetDate)){
+     const instance=ensureDailyInstance(targetDate);
+     if(instance.locked)throw Error('Missions for a checked-in date are locked.');
+     if(!instance.items.some(item=>item.missionId===record.id)){
+      const nextOrder=instance.items.length?Math.max(...instance.items.map(item=>item.order))+1:0;
+      instance.items.push({...missionSnapshotItem(record,'daily'),order:nextOrder});
+     }
+    }
+   }
+  }
+ });
+ if(!ok)return false;
+ if(missionEditorType==='daily')$('dailyTargetDate').value=targetDate;
+ closeMissionEditor();renderMissionUI();toast(wasEditing?'Mission updated.':'Mission added.');return true;
+}
+function renderFixed(){
+ const list=$('fixedMissionList');list.replaceChildren();const records=[...data.missions.fixedTemplates].sort((a,b)=>a.order-b.order);
+ $('fixedEmpty').hidden=records.length>0;
+ records.forEach((record,index)=>{
+  const row=missionElement('div','mission-row'+(record.active?'':' inactive'));
+  const main=missionElement('div','mission-main');main.append(missionElement('strong','',record.title));if(record.description)main.append(missionElement('small','',record.description));
+  const controls=missionElement('div','mission-controls fixed-mission-controls');
+  controls.append(missionButton('Edit',()=>openMissionEditor('fixed',record.id),false,`Edit ${record.title}`));
+  controls.append(missionButton(record.active?'Active':'Inactive',()=>{const ok=persistMutation(()=>{const current=data.missions.fixedTemplates.find(x=>x.id===record.id);if(!current)throw Error('This mission no longer exists.');current.active=!current.active;current.updatedAt=new Date().toISOString();});if(ok)renderMissionUI();},false,`${record.active?'Deactivate':'Activate'} ${record.title}`));
+  controls.append(missionButton('↑',()=>reorderFixed(record.id,-1),index===0,`Move ${record.title} up`));
+  controls.append(missionButton('↓',()=>reorderFixed(record.id,1),index===records.length-1,`Move ${record.title} down`));
+  controls.append(missionButton('Delete',()=>deleteFixed(record.id),false,`Delete ${record.title}`));row.append(main,controls);list.append(row);
+ });
+}
+function reorderFixed(id,direction){
+ const list=[...data.missions.fixedTemplates].sort((a,b)=>a.order-b.order),index=list.findIndex(x=>x.id===id),target=index+direction;
+ if(index<0||target<0||target>=list.length)return;
+ const ok=persistMutation(()=>{
+  const ordered=[...data.missions.fixedTemplates].sort((a,b)=>a.order-b.order);
+  const from=ordered.findIndex(x=>x.id===id),to=from+direction;
+  if(from<0||to<0||to>=ordered.length)throw Error('Mission order is no longer valid.');
+  [ordered[from],ordered[to]]=[ordered[to],ordered[from]];
+  ordered.forEach((x,i)=>x.order=i);
+ });
+ if(ok)renderMissionUI();
+}
+function deleteFixed(id){
+ const record=data.missions.fixedTemplates.find(x=>x.id===id);if(!record)return;
+ if(!confirm(`Delete Fixed Mission “${record.title}”? Existing daily instances and locked history will remain unchanged.`))return;
+ const ok=persistMutation(()=>{
+  data.missions.fixedTemplates=data.missions.fixedTemplates.filter(x=>x.id!==id);
+  data.missions.fixedTemplates.sort((a,b)=>a.order-b.order).forEach((x,i)=>x.order=i);
+ });
+ if(ok){renderMissionUI();toast('Fixed Mission deleted.');}
+}
+function renderDaily(){
+ const date=$('dailyTargetDate').value||localDate();if(!validDate(date))return;
+ const list=$('dailyMissionList');list.replaceChildren();
+ const records=data.missions.dailyMissions.filter(x=>x.targetDate===date).sort((a,b)=>(a.order||0)-(b.order||0));
+ const locked=date<localDate()||data.dates.includes(date)||!!data.missions.instances[date]?.locked;
+ $('dailyEmpty').hidden=records.length>0;
+ records.forEach(record=>{
+  const row=missionElement('div','mission-row'+(locked?' inactive':''));const main=missionElement('div','mission-main');main.append(missionElement('strong','',record.title));if(record.description)main.append(missionElement('small','',record.description));
+  const controls=missionElement('div','mission-controls');
+  controls.append(missionButton('Edit',()=>openMissionEditor('daily',record.id),locked,`Edit ${record.title}`));
+  controls.append(missionButton('Delete',()=>deleteDaily(record.id),locked,`Delete ${record.title}`));
+  row.append(main,controls);list.append(row);
+ });
+ $('dailyTargetDate').setAttribute('aria-label','Assigned date');
+}
+function deleteDaily(id){
+ const record=data.missions.dailyMissions.find(x=>x.id===id);if(!record)return;
+ if(record.targetDate<localDate()){toast('Historical Daily Missions cannot be deleted.');return;}
+ if(data.dates.includes(record.targetDate)||data.missions.instances[record.targetDate]?.locked){toast('Missions for a checked-in date are locked.');return;}
+ if(!confirm(`Delete Daily Mission “${record.title}”?`))return;
+ const ok=persistMutation(()=>{
+  data.missions.dailyMissions=data.missions.dailyMissions.filter(x=>x.id!==id);
+  const instance=data.missions.instances[record.targetDate];
+  if(instance&&!instance.locked&&!data.dates.includes(record.targetDate)){
+   instance.items=instance.items.filter(item=>item.missionId!==id);
+  }
+ });
+ if(ok){renderMissionUI();toast('Daily Mission deleted.');}
+}
+function renderToday(){
+ const today=localDate(),instance=ensureDailyInstance(today),valid=instance.items.filter(item=>item.active&&(!item.sourceType||item.sourceType!=='fixed'||item.active));
+ const completed=valid.filter(item=>item.completed).length,total=valid.length,percent=total?Math.round(completed/total*100):0,locked=instance.locked||data.dates.includes(today);
+ $('todayMissionDate').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date());
+ $('todayProgressBadge').textContent=`${completed} / ${total}`;$('missionProgressFill').style.width=`${percent}%`;$('missionProgressText').textContent=`${percent}% complete`;
+ $('todayEmpty').hidden=instance.items.length>0;
+ const list=$('todayMissionList');list.replaceChildren();
+ instance.items.slice().sort((a,b)=>a.order-b.order).forEach(item=>{
+  const row=missionElement('div','mission-row'+(!item.active?' inactive':''));
+  const check=missionElement('input','mission-check');check.type='checkbox';check.checked=item.completed;check.disabled=locked||!item.active;check.setAttribute('aria-label',`Mark ${item.title} complete`);
+  check.addEventListener('change',()=>{if(instance.locked||data.dates.includes(today)){check.checked=item.completed;toast('Today’s missions are locked.');return;}const requested=check.checked;const ok=persistMutation(()=>{const current=data.missions.instances[today]?.items.find(x=>x.id===item.id);if(!current||current.active!==true)throw Error('This mission is no longer available.');if(requested&&!current.completed){current.completed=true;rewardMissionInstance(today,current);}else current.completed=requested;});if(ok){globalThis.streakAudio?.play(requested?'mission':'tap');renderMissionUI();renderEconomyUI();renderOutfitUI();}else check.checked=item.completed;});
+  const main=missionElement('div','mission-main');main.append(missionElement('strong','',item.title));if(item.description)main.append(missionElement('small','',item.description));
+  if(item.sourceType==='fixed')main.append(missionElement('small','','Fixed Mission · Daily'));
+  if(!item.active)main.append(missionElement('small','','Inactive Fixed Mission — excluded from progress'));
+  if(item.sourceType==='daily'){
+   const controls=missionElement('div','mission-controls fixed-mission-controls');
+   controls.append(missionButton('Edit',()=>openMissionEditor('daily',item.missionId),locked,`Edit ${item.title}`));
+   controls.append(missionButton('Delete',()=>deleteDaily(item.missionId),locked,`Delete ${item.title}`));
+   row.append(check,main,controls);
+  }else row.append(check,main);
+  list.append(row);
+ });
+ const canCheckIn=!locked&&total>0&&completed===total;
+ $('checkinBtn').disabled=!canCheckIn;
+ $('homeMissionCount').textContent=`${completed} of ${total} missions completed`;$('homeMissionPercent').textContent=`${percent}%`;$('homeMissionFill').style.width=`${percent}%`;
+ renderCompanionMessage();
+ const action=$('goMissionsBtn');
+ action.hidden=locked||canCheckIn;
+ action.dataset.create=String(!total&&!instance.items.length);
+ action.textContent=total?'View missions →':instance.items.length?'Manage missions':'Create mission';
+ $('checkinBtn').hidden=!action.hidden;
+ $('checkinBtn').textContent=locked?'✓  Checked in today':'✦  Check in today';
+
+}
+function renderHistory(){
+ const date=selectedDay,list=$('historyMissionList');list.replaceChildren();
+ if(!date){$('historyStatus').textContent='Select a date to view its record.';return;}
+ const snapshot=data.missions.snapshots[date];const instance=data.missions.instances[date];const entry=snapshot||instance;
+ $('historyTitle').textContent=`Daily record — ${date}`;
+ $('historyStatus').textContent=snapshot?'Checked-in historical snapshot (read-only).':data.dates.includes(date)?'This date was checked in before mission snapshots were recorded. No historical mission snapshot is available.':entry?'Uncompleted daily instance (read-only view).':'No mission record for this date.';
+ if(!entry)return;
+ entry.items.forEach(item=>{const row=missionElement('div','history-item');row.append(missionElement('span','',item.title),missionElement('strong','history-status '+(item.completed?'done':'pending'),item.completed?'Completed':item.active?'Not completed':'Inactive'));list.append(row);});
+}
+function renderMissionUI(){renderFixed();renderDaily();renderToday();renderHistory();}
+function initMissionFunctionality(){
+ // Move the existing modal out of the hidden Missions section; visual design is unchanged.
+ const backdrop=$('missionEditorBackdrop');if(backdrop&&backdrop.parentElement!==document.body)document.body.append(backdrop);
+ $('addFixedBtn').addEventListener('click',()=>openMissionEditor('fixed'));
+ $('addDailyBtn').addEventListener('click',()=>openMissionEditor('daily'));
+ $('saveMissionEdit').addEventListener('click',saveMissionEditor);
+ $('cancelMissionEdit').addEventListener('click',closeMissionEditor);
+ backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeMissionEditor();});
+ $('missionTitleInput').addEventListener('keydown',event=>{if(event.key==='Enter')saveMissionEditor();});
+ $('missionDescriptionInput').addEventListener('keydown',event=>{if(event.key==='Enter')saveMissionEditor();});
+ $('dailyTargetDate').value=localDate();
+ $('dailyTargetDate').addEventListener('change',()=>{if(validDate($('dailyTargetDate').value)){renderDaily();renderHistory();}});
+ $('refreshMissionsBtn').addEventListener('click',()=>{ensureDailyInstance(localDate());renderMissionUI();toast('Missions refreshed.');});
+ $('goMissionsBtn').addEventListener('click',()=>{
+   if($('goMissionsBtn').dataset.create==='true')return openMissionEditor('fixed');
+   setActiveSection('missions');
+   if($('todayMissionList').querySelector('input:enabled'))$('todayMissionList').closest('article').scrollIntoView({block:'start'});
+ });
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMissionEditor();});
+ renderMissionUI();
+}
+
+function rewardMissionInstance(date,item){
+ const economy=data.economy;
+ if(!validDate(date)||!item||item.active!==true||item.completed!==true)return false;
+ const identity=`${date}|${item.id}`;
+ if(economy.rewards.some(record=>record.identity===identity))return false;
+ economy.hearts+=2;
+ economy.rewards.push({id:`reward-${date}-${item.id}`,identity,date,missionInstanceId:item.id,amount:2});
+ return true;
+}
+function purchaseStreakFreeze(){
+ const e=data.economy;
+ if(e.freezeInventory>=2){toast('Your Streak Freeze inventory is full.');return false;}
+ if(e.hearts<20){toast('You need 20 Hearts to purchase a Streak Freeze.');return false;}
+ const ok=persistMutation(()=>{
+  if(data.economy.hearts<20||data.economy.freezeInventory>=2)throw Error('Purchase conditions changed. Please try again.');
+  data.economy.hearts-=20;data.economy.freezeInventory+=1;
+  data.economy.freezePurchases.push({id:`freeze-purchase-${Date.now()}-${data.economy.freezePurchases.length}`,date:localDate(),cost:20,quantity:1});
+ });
+ if(ok){renderEconomyUI();globalThis.streakAudio?.play('mission');toast('Streak Freeze purchased.');}
+ return ok;
+}
+function processMissedDates(){
+ if(!storageWritable)return false;
+ const known=sortedUnique([...data.dates,...data.economy.protectedDates.map(x=>x.date),...data.economy.missedDates]);
+ const last=known.at(-1),yesterday=addDays(localDate(),-1);
+ if(!last||last>=yesterday)return false;
+ const pending=[];
+ for(let d=addDays(last,1);d<=yesterday;d=addDays(d,1)){
+  if(data.dates.includes(d)||data.economy.protectedDates.some(x=>x.date===d)||data.economy.missedDates.includes(d))continue;
+  pending.push(d);
+ }
+ if(!pending.length)return false;
+ let freezeUsedCount=0;
+ const ok=persistMutation(()=>{
+  pending.forEach(date=>{
+   if(data.economy.freezeInventory>0){
+    data.economy.freezeInventory-=1;
+    data.economy.protectedDates.push({date,status:'protected',freezeConsumed:1});
+    freezeUsedCount++;
+   }else data.economy.missedDates.push(date);
+  });
+  data.economy.protectedDates.sort((a,b)=>a.date.localeCompare(b.date));
+  data.economy.missedDates.sort();
+ });
+ if(ok&&freezeUsedCount>0){
+  const companion=data.settings.companionName||'Aeri';
+  window.setTimeout(()=>toast(`❄ ${companion} used ${freezeUsedCount} Streak Freeze${freezeUsedCount>1?'s':''} to protect your streak!`),600);
+ }
+ return ok;
+}
+
+// Seasonal collections
+const EVENTS=[
+ {
+  "name": "Winter Lights",
+  "icon": "❄",
+  "tint": "#dbe6ff",
+  "ink": "#454886",
+  "files": [
+   "Starry_Dancer",
+   "Astral_Enchantress",
+   "Crystal_Oracle",
+   "Moonlit_Priestess",
+   "Celestial_Oracle",
+   "Azure_Masquerade",
+   "Venetian_Ruby",
+   "Royal_Hanbok",
+   "Valentine_Sweetheart"
+  ]
+ },
+ {
+  "name": "Spring Garden",
+  "icon": "🌸",
+  "tint": "#ffdfec",
+  "ink": "#914363",
+  "files": [
+   "Bunny_Blossom",
+   "Spring_Basket",
+   "Tulip_Bride",
+   "Blossom_Dryad",
+   "Dutch_Charm",
+   "Blossom_Bride",
+   "Fairy_Dream",
+   "Crimson_Rose",
+   "Verdant_Druid"
+  ]
+ },
+ {
+  "name": "Summer Festival",
+  "icon": "☀",
+  "tint": "#ffe4b8",
+  "ink": "#884521",
+  "files": [
+   "Goldfish_Festival",
+   "Sakura_Yukata",
+   "Sapphire_Veil",
+   "Flame_Dancer",
+   "Amber_Mirage",
+   "Lantern_Blossom",
+   "Phoenix_Empress",
+   "Golden_Athena"
+  ]
+ },
+ {
+  "name": "Autumn Moon",
+  "icon": "🍂",
+  "tint": "#f8d8c1",
+  "ink": "#81432e",
+  "files": [
+   "Moonlit_Lantern",
+   "Songpyeon_Blossom",
+   "Forest Explorer",
+   "Bavarian Pretzel",
+   "Alpine Dirndl",
+   "Marigold_Dancer",
+   "Burgundy Court",
+   "Catrina_Duchess"
+  ]
+ }
+];
+const GOALS=[3,7,14,21,28,35,42,49,56];
+function seasonFor(date){
+ const [year,month]=date.split('-').map(Number);
+ const index=Math.floor((month%12)/3);
+ const startYear=month<3?year-1:year;
+ const start=localDate(new Date(startYear,[11,2,5,8][index],1));
+ const end=localDate(new Date(startYear,[14,5,8,11][index],0));
+ return {...EVENTS[index],start,end};
+}
+function seasonProgress(d,date){
+ const event=seasonFor(date);
+ const count=d.checkIns.dates.filter(day=>day>=event.start&&day<=date).length;
+ const items=event.files.map((name,i)=>{
+  const file=name+'.webp';
+  return {outfitId:'season-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),outfitName:name.replace(/[_-]/g,' '),
+   imagePath:'assets/outfits/'+file,thumbnailPath:'assets/thumbs/'+file,price:30,isAvailable:false,goal:GOALS[i]};
+ });
+ return {...event,count,items};
+}
+function awardSeason(d,date,week){
+ const {items,count}=seasonProgress(d,date),earned=[];
+ for(const item of items){
+  if(item.goal>count||d.outfits.owned.includes(item.outfitId))continue;
+  if(!d.outfits.catalog.some(x=>x.outfitId===item.outfitId))d.outfits.catalog.push({...item,availabilityWeek:week});
+  d.outfits.owned.push(item.outfitId);
+  earned.push(item.outfitName);
+ }
+ return earned;
+}
+// End seasonal collections
+function renderSeason(){
+ const date=localDate(),ev=seasonProgress(data,date);
+ const owns=item=>data.outfits.owned.includes(item.outfitId);
+ const next=ev.items.find(x=>!owns(x)),feature=next||ev.items.at(-1);
+ const remaining=diffDays(date,ev.end)+1;
+ const deck=$('seasonDeck');
+ deck.style.setProperty('--season-a',ev.tint);
+ deck.style.setProperty('--season-b',ev.ink);
+ $('seasonName').textContent=ev.icon+' '+ev.name;
+ $('seasonTime').textContent=remaining===1?'Last day':remaining+' days left';
+ $('seasonDates').textContent=ev.start+'  –  '+ev.end;
+ $('seasonArt').src=feature.thumbnailPath;
+ $('seasonArt').alt=feature.outfitName;
+ $('seasonHero').onclick=()=>previewOutfit(feature);
+ $('seasonCount').textContent=ev.count+' check-in'+(ev.count===1?'':'s')+' · '+ev.items.filter(owns).length+'/'+ev.items.length+' owned';
+ $('seasonProgress').max=next?.goal||1;
+ $('seasonProgress').value=next?ev.count:1;
+ const label=document.createElement('b');label.textContent=feature.outfitName;
+ const left=feature.goal-ev.count;
+ $('seasonHint').replaceChildren(label,next?left+' more check-in'+(left===1?'':'s'):'Collection complete!');
+ $('seasonGrid').replaceChildren(...ev.items.map(item=>{
+  const card=document.createElement('button'),pic=document.createElement('img'),label=document.createElement('b'),unlock=document.createElement('span');
+  card.type='button';card.className='season-look'+(owns(item)?' collected':'');
+  pic.alt='';pic.loading='lazy';pic.src=item.thumbnailPath;
+  label.textContent=item.outfitName;
+  unlock.textContent=owns(item)?'✓ Owned':item.goal+' check-ins';
+  card.append(pic,label,unlock);
+  card.onclick=()=>previewOutfit(item);
+  return card;
+ }));
+}
+$('seasonJump').onclick=()=>{
+ const panel=$('seasonList');
+ panel.hidden=!panel.hidden;
+ $('seasonJump').textContent=panel.hidden?'See rewards ↓':'Hide rewards ↑';
+ $('seasonJump').setAttribute('aria-expanded',String(!panel.hidden));
+};
+
+const OUTFIT_CATALOG = [
+ {outfitId:'outfit-2026-W50-1',outfitName:'Sleepy',imagePath:'assets/outfits/Sleepy.webp',thumbnailPath:'assets/thumbs/Sleepy.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-2026-W50-2',outfitName:'Nerd',imagePath:'assets/outfits/Nerd.webp',thumbnailPath:'assets/thumbs/Nerd.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-2026-W50-3',outfitName:'Nurse',imagePath:'assets/outfits/Nurse.webp',thumbnailPath:'assets/thumbs/Nurse.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-01',outfitName:'Frostveil',imagePath:'assets/outfits/Frostveil.webp',thumbnailPath:'assets/thumbs/Frostveil.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-02',outfitName:'Hexen',imagePath:'assets/outfits/Hexen.webp',thumbnailPath:'assets/thumbs/Hexen.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-03',outfitName:'Crimson',imagePath:'assets/outfits/Crimson.webp',thumbnailPath:'assets/thumbs/Crimson.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-04',outfitName:'Jade Phoenix',imagePath:'assets/outfits/Jade-Phoenix.webp',thumbnailPath:'assets/thumbs/Jade-Phoenix.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-05',outfitName:'Apricot Bloom',imagePath:'assets/outfits/Apricot-Bloom.webp',thumbnailPath:'assets/thumbs/Apricot-Bloom.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-06',outfitName:'Peony Waltz',imagePath:'assets/outfits/Peony-Waltz.webp',thumbnailPath:'assets/thumbs/Peony-Waltz.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-07',outfitName:'Sakura Veil',imagePath:'assets/outfits/Sakura-Veil.webp',thumbnailPath:'assets/thumbs/Sakura-Veil.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-08',outfitName:'Holly Bells',imagePath:'assets/outfits/Holly-Bells.webp',thumbnailPath:'assets/thumbs/Holly-Bells.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-09',outfitName:'Snowfall',imagePath:'assets/outfits/Snowfall.webp',thumbnailPath:'assets/thumbs/Snowfall.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-10',outfitName:'Sugar Belle',imagePath:'assets/outfits/Sugar-Belle.webp',thumbnailPath:'assets/thumbs/Sugar-Belle.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-11',outfitName:'Autumn Muse',imagePath:'assets/outfits/Autumn-Muse.webp',thumbnailPath:'assets/thumbs/Autumn-Muse.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-12',outfitName:'Amber Rose',imagePath:'assets/outfits/Amber-Rose.webp',thumbnailPath:'assets/thumbs/Amber-Rose.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-13',outfitName:'Azure Tide',imagePath:'assets/outfits/Azure-Tide.webp',thumbnailPath:'assets/thumbs/Azure-Tide.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-14',outfitName:'Bluebell',imagePath:'assets/outfits/Bluebell.webp',thumbnailPath:'assets/thumbs/Bluebell.webp',price:30,isAvailable:true},
+ {outfitId:'outfit-15',outfitName:'Blush Dream',imagePath:'assets/outfits/Blush-Dream.webp',thumbnailPath:'assets/thumbs/Blush-Dream.webp',price:30,isAvailable:true}
+];
+function isoWeekKey(date=new Date()){
+ const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());d.setHours(0,0,0,0);
+ const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+3);
+ const first=new Date(d.getFullYear(),0,4);const firstDay=(first.getDay()+6)%7;first.setDate(first.getDate()-firstDay+3);
+ const week=1+Math.round((d-first)/604800000);
+ return `${d.getFullYear()}-W${String(week).padStart(2,'0')}`;
+}
+function ensureWeeklyOutfitSlots(){
+ const week=isoWeekKey();
+ const catalogIds=new Set(data.outfits.catalog.map(x=>x.outfitId));
+ for(const item of OUTFIT_CATALOG){
+  if(!catalogIds.has(item.outfitId)){
+   data.outfits.catalog.push({...item,price:30,isAvailable:item.isAvailable===true,availabilityWeek:item.availabilityWeek||week});
+  }
+ }
+ // Normalize legacy/partially initialized catalog records before validation and persistence.
+ for(const item of data.outfits.catalog){
+  const source=OUTFIT_CATALOG.find(x=>x.outfitId===item.outfitId);
+  if(source&&source.imagePath===item.imagePath)item.thumbnailPath=source.thumbnailPath;
+  if(!item.availabilityWeek)item.availabilityWeek=week;
+  if(typeof item.isAvailable!=='boolean')item.isAvailable=true;
+  if(!Number.isFinite(item.price))item.price=30;
+ }
+ const available=data.outfits.catalog.filter(x=>x.isAvailable===true);
+ const previousWeeks=data.outfits.listings.map(x=>x.availabilityWeek).filter(x=>x<week).sort();
+ const previousWeek=previousWeeks.at(-1);
+ const previousIds=new Set(data.outfits.listings.filter(x=>x.availabilityWeek===previousWeek).map(x=>x.outfitId));
+ const current=data.outfits.listings.filter(x=>x.availabilityWeek===week).sort((a,b)=>a.slot-b.slot);
+ const used=new Set();
+ function pickOutfit(){
+  let candidates=available.filter(x=>!used.has(x.outfitId)&&!previousIds.has(x.outfitId));
+  if(!candidates.length)candidates=available.filter(x=>!used.has(x.outfitId));
+  if(!candidates.length)return null;
+  const chosen=candidates[Math.floor(Math.random()*candidates.length)];
+  used.add(chosen.outfitId);
+  return chosen;
+ }
+ for(let slot=1;slot<=3;slot++){
+  let listing=current.find(x=>x.slot===slot);
+  const valid=listing&&outfitDefinition(listing.outfitId)&&!used.has(listing.outfitId);
+  if(valid){used.add(listing.outfitId);continue;}
+  const chosen=pickOutfit();
+  if(!chosen)continue;
+  if(listing){listing.outfitId=chosen.outfitId;}
+  else data.outfits.listings.push({outfitId:chosen.outfitId,availabilityWeek:week,slot});
+ }
+}
+function outfitDefinition(id){return data.outfits.catalog.find(x=>x.outfitId===id)||null}
+$('browseShop').onclick=()=>{$('giftPanel').hidden=true;setActiveSection('shop')};
+$('openWardrobe').onclick=()=>setActiveSection('wardrobe');
+// Normalized coordinates are measured against the untrimmed artwork.
+const eyePairs={"assets/characters/milestones/day-07.webp": [543, 174, 603, 144],
+"assets/characters/milestones/day-100.webp": [571, 181, 627, 163],
+"assets/characters/milestones/day-120.webp": [572, 185, 631, 167],
+"assets/characters/milestones/day-15.webp": [618, 203, 679, 178],
+"assets/characters/milestones/day-150.webp": [532, 159, 594, 144],
+"assets/characters/milestones/day-30.webp": [562, 173, 622, 158],
+"assets/characters/milestones/day-60.webp": [565, 171, 626, 153],
+"assets/outfits/Alpine Dirndl.webp": [484, 213, 552, 185],
+"assets/outfits/Amber-Rose.webp": [499, 158, 562, 140],
+"assets/outfits/Amber_Mirage.webp": [594, 315, 649, 275],
+"assets/outfits/Apricot-Bloom.webp": [578, 166, 643, 150],
+"assets/outfits/Astral_Enchantress.webp": [559, 228, 620, 188],
+"assets/outfits/Autumn-Muse.webp": [737, 215, 811, 195],
+"assets/outfits/Azure-Tide.webp": [569, 152, 630, 148],
+"assets/outfits/Azure_Masquerade.webp": [565, 224, 629, 196],
+"assets/outfits/Bavarian Pretzel.webp": [594, 242, 661, 205],
+"assets/outfits/Blossom_Bride.webp": [504, 220, 565, 185],
+"assets/outfits/Blossom_Dryad.webp": [502, 230, 564, 188],
+"assets/outfits/Bluebell.webp": [488, 297, 587, 325],
+"assets/outfits/Blush-Dream.webp": [518, 375, 618, 339],
+"assets/outfits/Bunny_Blossom.webp": [563, 295, 629, 262],
+"assets/outfits/Burgundy Court.webp": [546, 211, 610, 182],
+"assets/outfits/Catrina_Duchess.webp": [489, 235, 556, 199],
+"assets/outfits/Celestial_Oracle.webp": [490, 244, 550, 209],
+"assets/outfits/Crimson.webp": [315, 305, 368, 278],
+"assets/outfits/Crimson_Rose.webp": [516, 199, 577, 171],
+"assets/outfits/Crystal_Oracle.webp": [583, 381, 650, 332],
+"assets/outfits/Dutch_Charm.webp": [516, 227, 578, 184],
+"assets/outfits/Fairy_Dream.webp": [529, 212, 589, 178],
+"assets/outfits/Flame_Dancer.webp": [573, 239, 633, 200],
+"assets/outfits/Forest Explorer.webp": [455, 223, 518, 190],
+"assets/outfits/Frostveil.webp": [527, 277, 583, 251],
+"assets/outfits/Golden_Athena.webp": [488, 195, 550, 164],
+"assets/outfits/Goldfish_Festival.webp": [535, 224, 605, 188],
+"assets/outfits/Hexen.webp": [569, 196, 638, 211],
+"assets/outfits/Holly-Bells.webp": [555, 174, 622, 147],
+"assets/outfits/Jade-Phoenix.webp": [529, 204, 592, 180],
+"assets/outfits/Lantern_Blossom.webp": [565, 229, 630, 198],
+"assets/outfits/Marigold_Dancer.webp": [603, 234, 671, 193],
+"assets/outfits/Moonlit_Lantern.webp": [505, 284, 554, 249],
+"assets/outfits/Moonlit_Priestess.webp": [555, 207, 621, 175],
+"assets/outfits/Nerd.webp": [549, 169, 611, 146],
+"assets/outfits/Nurse.webp": [557, 171, 613, 151],
+"assets/outfits/Peony-Waltz.webp": [633, 293, 692, 271],
+"assets/outfits/Phoenix_Empress.webp": [494, 261, 551, 231],
+"assets/outfits/Royal_Hanbok.webp": [486, 207, 553, 176],
+"assets/outfits/Sakura-Veil.webp": [573, 226, 638, 197],
+"assets/outfits/Sakura_Yukata.webp": [566, 371, 659, 316],
+"assets/outfits/Sapphire_Veil.webp": [526, 221, 592, 192],
+"assets/outfits/Sleepy.webp": [489, 183, 556, 148],
+"assets/outfits/Snowfall.webp": [462, 287, 532, 303],
+"assets/outfits/Songpyeon_Blossom.webp": [522, 380, 585, 341],
+"assets/outfits/Spring_Basket.webp": [515, 301, 595, 256],
+"assets/outfits/Starry_Dancer.webp": [531, 221, 596, 185],
+"assets/outfits/Sugar-Belle.webp": [458, 348, 539, 306],
+"assets/outfits/Tulip_Bride.webp": [482, 207, 549, 174],
+"assets/outfits/Valentine_Sweetheart.webp": [555, 228, 621, 198],
+"assets/outfits/Venetian_Ruby.webp": [551, 238, 613, 200],
+"assets/outfits/Verdant_Druid.webp": [487, 271, 543, 240]};
+function renderAccents(stage,base,active){
+ const layer=stage.querySelector('.season-sparks');
+ if(!layer)return;
+ const file=base.split('/').pop().replace(/\.webp$/,'');
+ const idx=EVENTS.findIndex(event=>event.files.includes(file));
+ const key=active&&Object.hasOwn(eyePairs,base)?String(idx):'';
+ if(layer.dataset.style===key)return;
+ layer.replaceChildren();layer.dataset.style=key;
+ if(!key)return;
+ const [symbol,color]=[['❄','#8499e9'],['❀','#d875a0'],['✧','#d6842c'],['✦','#bf7548']][idx]||['✧','#ba83a0'];
+ layer.style.color=color;
+ for(let n=0;n<7;n++){
+  const mote=document.createElement('i');
+  mote.textContent=n%2===0?symbol:'✦';
+  mote.style.left=[13,83,6,91,22,75,46][n]+'%';
+  mote.style.top=[24,15,59,42,87,74,92][n]+'%';
+  mote.style.animationDelay=(-.83*n)+'s';
+  mote.style.animationDuration=(3.1+n*.43)+'s';
+  layer.append(mote);
+ }
+}
+function livePath(path){
+ return Object.hasOwn(eyePairs,path)?'assets/live/'+path.split('/').pop():path;
+}
+function updateLivePreview(){
+ const image=$('lookImage'),base=image.dataset.base;
+ if(!base)return;
+ const enabled=motionEnabled();
+ const target=enabled?livePath(base):base;
+ renderAccents($('previewStage'),base,enabled);
+ image.onerror=()=>{
+  if(image.getAttribute('src')!==base){image.onerror=null;image.src=base}
+ };
+ image.src=target;
+}
+$('look').addEventListener('close',()=>{
+ $('lookImage').removeAttribute('src');
+ delete $('lookImage').dataset.base;
+});
+
+function previewOutfit(def){
+ const id=def.outfitId,owned=data.outfits.owned.includes(id),equipped=data.outfits.equippedOutfitId===id;
+ const image=$('lookImage'),action=$('lookAction');
+ $('lookName').textContent=def.outfitName;
+ image.dataset.base=def.imagePath;updateLivePreview();
+ if(!owned&&id.startsWith('season-')){
+  $('lookInfo').textContent='Unlock with '+def.goal+' check-ins this season. No Hearts needed.';
+  action.textContent='View missions';
+  action.onclick=()=>{$('look').close();setActiveSection('missions')};
+  $('look').showModal();return;
+ }
+ const short=Math.max(0,30-data.economy.hearts);
+ $('lookInfo').textContent=owned?(equipped?'Currently equipped':'In your wardrobe'):short?'You need '+short+' more Hearts.':'This look will stay in your wardrobe.';
+ action.textContent=owned?(equipped?'Unequip':'Equip'):short?'Go to missions':'Buy · 30 ♥';
+ action.onclick=()=>{
+  $('look').close();
+  if(owned)setEquippedOutfit(equipped?null:id);
+  else if(short)setActiveSection('missions');
+  else purchaseOutfit(id);
+ };
+ $('look').showModal();
+}
+$('look').addEventListener('click',e=>{
+ if(e.target!==$('look'))return;
+ const r=e.target.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
+});
+function outfitCard(item,owned=false){
+ const def=outfitDefinition(item.outfitId),el=document.createElement('article');el.className='outfit-card'+(data.outfits.equippedOutfitId===item.outfitId?' equipped':'');
+ const preview=document.createElement('button');preview.className='outfit-preview';
+ preview.type='button';preview.setAttribute('aria-label','Preview '+(def?.outfitName||'outfit'));
+ preview.onclick=()=>{if(def)previewOutfit(def)};
+ if(def?.imagePath){const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt=def.outfitName;img.src=def.thumbnailPath||def.imagePath;img.onerror=()=>{img.remove();const ph=document.createElement('span');ph.className='outfit-placeholder';ph.textContent='✦';preview.append(ph)};preview.append(img)}
+ else{const ph=document.createElement('span');ph.className='outfit-placeholder';ph.textContent='✦';preview.append(ph)}
+ const name=document.createElement('strong');name.textContent=def?.outfitName||'Outfit slot';
+ const state=document.createElement('small');state.className='outfit-state';
+ const button=document.createElement('button');button.type='button';button.className='secondary-btn';
+ if(owned){
+  const equipped=data.outfits.equippedOutfitId===item.outfitId;
+  state.textContent=equipped?'Currently equipped':'Owned';
+  button.textContent=equipped?'Unequip':'Equip';
+  button.addEventListener('click',()=>setEquippedOutfit(equipped?null:item.outfitId));
+ }else{
+  const isOwned=data.outfits.owned.includes(item.outfitId),configured=!!def&&def.isAvailable===true&&item.availabilityWeek;
+  const enough=data.economy.hearts>=30;
+  state.textContent=isOwned?'Already owned':!configured?'Not yet configured':!enough?(30-data.economy.hearts)+' more Hearts needed':'Available';
+  button.textContent=isOwned?'Wardrobe →':!configured?'Coming later':enough?'Buy · 30 ♥':'30 ♥';
+  button.disabled=!isOwned&&(!configured||!enough);
+  button.addEventListener('click',()=>isOwned?setActiveSection('wardrobe'):purchaseOutfit(item.outfitId));
+ }
+ el.append(preview,name,state,button);return el;
+}
+function renderOutfitShop(){
+ renderSeason();
+ ensureWeeklyOutfitSlots();
+ const grid=$('outfitShopGrid');if(!grid)return;grid.replaceChildren();
+ const slots=data.outfits.listings.filter(item=>!!outfitDefinition(item.outfitId)).slice().sort((a,b)=>b.availabilityWeek.localeCompare(a.availabilityWeek)||a.slot-b.slot);
+ const seen=new Set();
+ for(const item of slots){
+  if(seen.has(item.outfitId))continue;
+  seen.add(item.outfitId);
+  const card=outfitCard(item,false);
+  if(item.availabilityWeek===isoWeekKey())card.classList.add('weekly');
+  grid.append(card);
+ }
+ $('outfitWeekLabel').textContent='3 weekly picks · Past looks stay available';
+
+}
+function renderOutfitInventory(){
+ const grid=$('outfitInventoryGrid');if(!grid)return;grid.replaceChildren();
+ const owned=data.outfits.owned;
+ $('outfitOwnedCount').textContent=`${owned.length} owned`;
+ $('outfitInventoryEmpty').hidden=owned.length>0;
+ owned.forEach(id=>grid.append(outfitCard({outfitId:id},true)));
+}
+function renderOutfitUI(){
+ if(!$('shopSection').hidden)shopMode(!$('giftPanel').hidden);
+ if(!$('wardrobeSection').hidden)renderOutfitInventory();
+}
+function purchaseOutfit(outfitId){
+ const listing=data.outfits.listings.find(x=>x.outfitId===outfitId),def=outfitDefinition(outfitId);
+ if(!listing||!def||def.isAvailable!==true){toast('This Outfit has not been configured yet.');return false}
+ if(data.outfits.owned.includes(outfitId)){toast('You already own this Outfit.');return false}
+ if(data.economy.hearts<30){toast('You need 30 Hearts to purchase this Outfit.');return false}
+ const ok=persistMutation(()=>{if(data.economy.hearts<30||data.outfits.owned.includes(outfitId))throw Error('Purchase is no longer available.');data.economy.hearts-=30;data.outfits.owned.push(outfitId);data.outfits.purchases.push({outfitId,cost:30,date:localDate(),id:`outfit-purchase-${outfitId}`})});
+ if(ok){renderEconomyUI();renderOutfitUI();globalThis.streakAudio?.play('shine');toast('Outfit added to your wardrobe.')}
+ return ok;
+}
+function setEquippedOutfit(outfitId){
+ if(outfitId!==null&&!data.outfits.owned.includes(outfitId)){toast('You can only equip an Outfit you own.');return false}
+ const ok=persistMutation(()=>{data.outfits.equippedOutfitId=outfitId});
+ if(ok){
+  globalThis.streakAudio?.play('shine');updateUI();
+  const milestone=MILESTONES.some(m=>m.day===stats.streak);
+  toast(!outfitId?'Default appearance restored.':milestone?'Equipped. Your milestone look takes priority today.':'Outfit equipped.');
+ }
+ return ok;
+}
+function selectedCharacterImage(streak){
+ const milestone=MILESTONES.find(m=>m.day===streak);
+ if(milestone)return milestone.image;
+ const equipped=data.outfits.equippedOutfitId,def=equipped?outfitDefinition(equipped):null;
+ if(def?.imagePath)return def.imagePath;
+ return characterImageForStreak(streak,false);
+}
+ensureWeeklyOutfitSlots();if(storageWritable)save();
+function renderEconomyUI(){
+ const hearts=$('heartsBalance');if(hearts)hearts.textContent=String(data.economy.hearts);
+ const count=$('freezeCount');if(count)count.textContent=String(data.economy.freezeInventory);
+ const button=$('buyFreezeBtn');
+ if(button){const full=data.economy.freezeInventory>=2,poor=data.economy.hearts<20;button.disabled=full||poor;button.textContent=full?'Inventory full':'Buy · 20 Hearts';}
+ const status=$('freezePurchaseStatus');
+ if(status)status.textContent=data.economy.freezeInventory>=2?'Unavailable: inventory is full (2/2).':data.economy.hearts<20?'Unavailable: you need at least 20 Hearts.':'Available: purchase one Freeze for 20 Hearts.';
+
+}
+function calculate(){
+ const checked=sortedUnique(data.dates),protectedSet=new Set(data.economy.protectedDates.map(x=>x.date)),today=localDate();
+ const continuity=sortedUnique([...checked,...protectedSet]);
+ let streak=0,anchor=continuity.at(-1);
+ if(anchor){const gap=diffDays(anchor,today);if(gap<=1){streak=1;for(let i=continuity.length-1;i>0;i--){if(diffDays(continuity[i-1],continuity[i])===1)streak++;else break;}}}
+ // Personal Best is based on actual check-ins only; protected dates never inflate it.
+ let best=0,run=0,prev=null;for(const d of checked){run=prev&&diffDays(prev,d)===1?run+1:1;best=Math.max(best,run);prev=d;}
+ data.stats.longestStreak=Math.max(data.stats.longestStreak,best);
+ data.stats.currentStreak=streak;data.stats.totalCheckedInDays=checked.length;
+ const fresh=MILESTONES.filter(m=>checked.length>=1&&best>=m.day&&!data.milestones.unlockedDays.includes(m.day));
+ if(fresh.length)data.milestones.unlockedDays=[...data.milestones.unlockedDays,...fresh.map(m=>m.day)].sort((a,b)=>a-b);
+ return {streak,total:checked.length,best:data.stats.longestStreak,anchor,fresh};
+}
+let stats=calculate();
+processMissedDates();
+stats=calculate();save();
+function getLevel(){const reached=[...MILESTONES].reverse().find(m=>data.unlocked.includes(m.day));return reached||MILESTONES[0]}
+const REGULAR_POSES=Array.from({length:7},(_,i)=>`assets/characters/poses/pose-${String(i+1).padStart(2,'0')}.webp`);
+function characterImageForStreak(streak,allowMilestone=true){if(streak<=0)return REGULAR_POSES[0];const special=allowMilestone?MILESTONES.find(m=>m.day===streak):null;if(special)return special.image;return REGULAR_POSES[(streak-1)%REGULAR_POSES.length]}
+// The logical portrait always points to the original so outfits, milestones and
+// v4 backups keep their exact meaning. Motion is a presentation preference.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const portrait=$('talk'),art=$('companionArt'),wink=$('wink'),closedEyes=$('closedEyes');
+let winkTimer,burstTimer,lastTap=-Infinity,reactedToday=false;
+function motionEnabled(){
+ return data.settings.motion!==false&&!reducedMotion.matches;
+}
+function poseMotion(path){
+ if(!REGULAR_POSES.includes(path))return null;
+ const idle=path.replace('/poses/','/motion/');
+ return {idle,wink:idle.replace('/pose-','/wink-')};
+}
+function restPortrait(){
+ clearTimeout(winkTimer);clearTimeout(burstTimer);
+ wink.hidden=closedEyes.hidden=true;
+ cancelInput();
+ delete portrait.dataset.effect;
+ portrait.classList.remove('reacting','delighted');
+ $('sparkles').replaceChildren();
+ lastTap=-Infinity;
+}
+function syncMotion(){
+ const active=motionEnabled()&&!document.hidden&&!$('homeSection').hidden;
+ portrait.classList.toggle('alive',active);
+ const base=art.dataset.currentSrc;
+ const motion=active&&poseMotion(base);
+ const target=motion?motion.idle:active?livePath(base):base;
+ renderAccents(portrait,base,active);
+ if($('look').open)updateLivePreview();
+ if(!active||art.getAttribute('src')!==target)restPortrait();
+ if(art.getAttribute('src')!==target){
+  art.hidden=false;$('companionFallback').hidden=true;
+  art.src=target;
+ }
+ if(motion&&wink.getAttribute('src')!==motion.wink)wink.src=motion.wink;
+ if(motion){
+  const rest=motion.idle.replace('/pose-','/rest-');
+  if(closedEyes.getAttribute('src')!==rest)closedEyes.src=rest;
+ }else{wink.removeAttribute('src');closedEyes.removeAttribute('src')}
+ $('motionSwitch').checked=data.settings.motion!==false;
+ $('motionHint').textContent=reducedMotion.matches?'Paused by your device’s Reduce Motion setting.':'Blinking, gentle movement and touch effects on Home.';
+}
+function setCharacterImage(path){
+ art.dataset.currentSrc=path;
+ syncMotion();
+}
+art.addEventListener('error',()=>{
+ const base=art.dataset.currentSrc;
+ if(art.getAttribute('src')!==base){art.src=base;return}
+ if(base!==REGULAR_POSES[0]){setCharacterImage(REGULAR_POSES[0]);return}
+ art.hidden=true;$('companionFallback').hidden=false;
+});
+$('motionSwitch').addEventListener('change',e=>{
+ const enabled=e.target.checked;
+ persistMutation(()=>{data.settings.motion=enabled});
+ syncMotion();
+});
+reducedMotion.addEventListener('change',syncMotion);
+document.addEventListener('visibilitychange',syncMotion);
+window.addEventListener('online',syncMotion);
+function reactToTouch(big=false,token='♥',kind='tap'){
+ if(!motionEnabled()||!portrait.classList.contains('alive'))return;
+ clearTimeout(winkTimer);clearTimeout(burstTimer);
+ wink.hidden=closedEyes.hidden=true;
+ const calm=['head','stroke','hold'].includes(kind);
+ const expression=calm?closedEyes:wink;
+ if(expression.hasAttribute('src')&&expression.complete&&expression.naturalWidth){
+  expression.hidden=false;
+  winkTimer=setTimeout(()=>{expression.hidden=true},calm?870:big?620:395);
+ }
+ delete portrait.dataset.effect;
+ const face=facePosition(),rect=portrait.getBoundingClientRect();
+ portrait.style.setProperty('--fx',face.x-rect.left+'px');
+ portrait.style.setProperty('--fy',face.y-rect.top-$('actorFrame').offsetTop+'px');
+ portrait.style.setProperty('--fr',face.r*1.85+'px');
+ portrait.classList.remove('reacting','delighted');
+ void portrait.offsetWidth;
+ portrait.classList.add(big?'delighted':'reacting');
+ portrait.dataset.effect=kind;
+ const particles=$('sparkles');
+ particles.style.left=['head','face','stroke'].includes(kind)?face.x-rect.left+'px':'50%';
+ particles.style.top=['head','face','stroke'].includes(kind)?face.y-rect.top+12+'px':'40%';
+ particles.replaceChildren();
+ const count=big?12:6;
+ for(let i=0;i<count;i++){
+  const star=document.createElement('span');
+  const angle=2*Math.PI*i/count;
+  star.textContent=kind==='hold'?'♥':i%3?'✦':token;
+  star.style.setProperty('--dx',Math.round(Math.cos(angle)*(big?118:85))+'px');
+  star.style.setProperty('--dy',Math.round(Math.sin(angle)*(calm||kind==="face"?38:64)-(calm||kind==="face"?0:36))+'px');
+  star.style.animationDelay=(i%4)*38+'ms';
+  particles.append(star);
+ }
+ burstTimer=setTimeout(()=>{delete portrait.dataset.effect;particles.replaceChildren();portrait.classList.remove('reacting','delighted')},1100);
+}
+const AERI_GREETING_LINES = [
+  "Oh? You're awake! I was beginning to think you couldn't survive a day without me.",
+  "Good morning, sleepyhead. Did you dream about me? You should have.",
+  "Come on, don't just stare at me. We have a streak to protect!",
+  "Hmm? Looking at me again? I must be more distracting than I thought.",
+  "I was going to behave today… but where's the fun in that?",
+  "You know, you're rather cute when you're trying to be productive.",
+  "Another day together? How fortunate for you.",
+  "Don't worry. I'll be right here, cheering you on. You're welcome!",
+  "Hey, no slacking! I didn't choose you just to watch you procrastinate.",
+  "Psst… I've got a secret. I think you're doing better than you realize.",
+  "If motivation were a person, I'd obviously be prettier.",
+  "Oh, you came back! I wasn't waiting for you or anything…",
+  "Let's make today count. I refuse to let you disappoint me!",
+  "Careful now. Keep looking at me like that and I might start blushing.",
+  "You're getting stronger every day. Not that I'm keeping track…",
+  "A little effort today, a little more confidence tomorrow. See? I'm a genius.",
+  "I hope you brought your determination today. I brought my charm.",
+  "You can do it! And if you can't, well… I'll tease you until you can.",
+  "Another milestone someday? Naturally. I wouldn't expect anything less from us.",
+  "Stay with me a little longer, will you? Our little adventure isn't over yet.",
+  "It is a truth universally acknowledged that someone with a streak this impressive deserves a little kiss. Hypothetically.",
+  "You have bewitched me, body and soul… mostly because you remembered to check in.",
+  "I could forgive many things, but missing today's mission? Absolutely not, darling.",
+  "My affections may not be easily won, but completing your missions certainly helps.",
+  "I am excessively fond of you. Don't let it go to your head. Actually, do.",
+  "We're all mad here. But at least you're productively mad today.",
+  "If you don't know where you're going, any road will do. But perhaps finish your missions first?",
+  "Curiouser and curiouser! You actually woke up and chose productivity.",
+  "I'm late, I'm late, for a very important date… with your daily check-in!",
+  "Why, sometimes I've believed as many as six impossible things before breakfast. Like you becoming a morning person.",
+  "I am no bird, and no streak shall cage me. But I do enjoy watching yours grow.",
+  "Reader, I checked in. And yes, I expect praise.",
+  "I have as much soul as you, and considerably more opinions about your procrastination.",
+  "You think me pretty? Wait until you see how pretty your completed mission list looks.",
+  "I would rather be happy than dignified. So… give me attention.",
+  "So we beat on, boats against the current… and you beat your procrastination. Eventually.",
+  "A little progress, a little ambition, and a suspiciously charming companion. Old sport, you're doing well.",
+  "Can't repeat the past? Why, of course you can! Just repeat today's good habits.",
+  "You can always start again tomorrow. But darling, why not make today count?",
+  "I've been waiting all day for you. Not desperately, of course. Just dramatically.",
+  "It's alive! Your motivation, I mean. Let's not create another monster.",
+  "Beware; for I am fearless, and therefore powerful. Especially when someone completes their missions.",
+  "What is a companion without a little affection? A very lonely scientific experiment.",
+  "You created this streak. Don't abandon your beautiful little monster now.",
+  "If I had a heart like a certain misunderstood creature, it would probably skip a beat whenever you check in.",
+  "Whatever our souls are made of, yours and mine are apparently made of unfinished to-do lists.",
+  "I cannot live without my life, I cannot live without my streak… Oh, and you, I suppose.",
+  "The weather is gloomy, the missions are waiting, and I demand your attention.",
+  "You may call it obsession. I call it excellent companion management.",
+  "If all else perished and you remained, I'd still have someone to nag about productivity.",
+  "What's in a name? That which we call a streak would still look impressive by any other name.",
+  "Parting is such sweet sorrow… especially when you leave before finishing your missions.",
+  "Oh, where art thou? More importantly, where is my daily check-in?",
+  "A plague on procrastination! And perhaps a tiny one on your alarm clock.",
+  "I would cross a thousand balconies for you. But first, perhaps, cross that mission off your list.",
+  "Elementary, my dear human. One mission at a time.",
+  "When you have eliminated all distractions, whatever remains must be your next mission.",
+  "The game is afoot! And so is your suspiciously neglected to-do list.",
+  "I observe that you have returned. My deductions suggest you missed me.",
+  "There is nothing more deceptive than an obvious excuse. Especially yours.",
+  "Too much imagination can make you see windmills as giants. Too much procrastination makes you see missions as mountains.",
+  "The journey is better than the inn. But checking in at the end is rather satisfying.",
+  "Let the world call you foolish. I shall call you my favorite knight in slightly questionable armor.",
+  "A little courage, a little madness, and perhaps a snack. That's how legends begin.",
+  "It was the best of times, it was the worst of times… and you still haven't checked in.",
+  "It is a far, far better thing you do today than scrolling for another hour.",
+  "I see a beautiful future in which you finish your missions. And I am there, looking fabulous.",
+  "Keep your eyes on the prize, darling. Preferably me. But your streak is acceptable, too.",
+  "I can resist everything except temptation. And apparently, your attention.",
+  "Be yourself; everyone else is already taken. Though I wouldn't mind being your favorite."
+];
+const completedLines=[
+ 'You kept your promise today. I’m proud of you.',
+ 'That’s a wrap! Time for a quiet moment together.',
+ 'Another day in our story. See you tomorrow!'
+];
+const startingLines=[
+ 'Let’s pick one small habit you can do today.',
+ 'How about reading a page together?',
+ 'Start with something simple. I’ll be here to cheer you on.'
+];
+// Affection rules. Earned mission records are unique and survive checkbox changes.
+const tiers=[
+ [0,'Stranger','Shall we start with one small promise?'],
+ [100,'Acquaintance','I’m starting to know your rhythm.'],
+ [300,'Friend','My favorite teammate is here!'],
+ [600,'Close Friend','I saved you a seat beside me.'],
+ [1000,'Trusted Companion','You’ve shown me what patience looks like.'],
+ [1500,'Soulmate','I treasure these little moments with you.'],
+ [2500,'Eternal Bond','Look how far we’ve come, one day at a time.']
+];
+function bondScore(d,date){
+ const visits=d.companionDays||{},counts=new Map();
+ let points=(d.giftHistory||[]).reduce((sum,g)=>sum+findGift(g.id).xp,0);
+ for(const taps of Object.values(visits))points+=2+taps;
+ for(const r of d.economy.rewards){
+  const n=counts.get(r.date)||0;
+  if(n<5){points++;counts.set(r.date,n+1)}
+ }
+ const milestones=d.milestones.unlockedDays.filter(day=>MILESTONES.some(m=>m.day===day)).length;
+ points+=5*d.checkIns.dates.length+20*milestones;
+ const level=tiers.filter(t=>points>=t[0]).length;
+ return {points,level,tier:tiers[level-1],next:tiers[level],missions:counts.get(date)||0,taps:visits[date]||0,milestones};
+}
+function chooseMood(c){
+ if(c.play)return 'Playful';
+ if(c.done&&c.special)return 'Excited';
+ if(c.hour>=23||c.hour<5)return 'Sleepy';
+ if(c.done||c.ready)return 'Happy';
+ if(c.away>=3)return 'Missing You';
+ if(c.missed)return 'Supportive';
+ if(c.hour<11)return 'Motivated';
+ if(c.level>=5)return 'Affectionate';
+ return 'Relaxed';
+}
+// End affection rules
+const moods={
+ 'Playful':['😏','#ffe3c9','A secret handshake? I’m in!','One more tap and I’m declaring a tickle war.','You found my silly side!'],
+ 'Excited':['🥳','#ffe49b','A new chapter for us!','Look at that streak! We did it!','I’ve been saving my best cheer for this moment.'],
+ 'Sleepy':['🌙','#dfdcfa','A quiet moment before we rest?','The stars are out. Take it easy tonight.','Even a busy mind needs a little moonlight.'],
+ 'Happy':['😊','#ffddb0','You made that look easy!','Now that’s worth a smile.','I knew you could do it!'],
+ 'Missing You':['🌷','#f7d6e1','Welcome back. Let’s start wherever you are.','I saved your place. Ready for a little catch-up?','It’s lovely to see you again.'],
+ 'Supportive':['🌱','#cdeade','A missed day can’t erase what you learned.','We can take it slowly today.','The streak can restart. Our bond stays.'],
+ 'Motivated':['☀️','#ffe4bd','Morning! Let’s pick something small.','Fresh day, fresh page. What shall we write?','I brought the sunshine. You bring the plan!'],
+ 'Affectionate':['💕','#ffcede','I’m glad we have this time together.','I love the rhythm we’ve found.','Our little ritual still makes me smile.'],
+ 'Relaxed':['🍃','#d7e9dc','No rush. We can take this one step at a time.','A little quiet goes well with a good plan.','Tea break? I’ll keep your place.']
+};
+let giftReaction=null,giftTimeout;
+let currentAeriLine='',lastContext='',previousLevel=0;
+function recordVisit(tap=false){
+ if(!storageWritable)return;
+ const date=localDate();
+ const count=data.companionDays?.[date];
+ if(count!==undefined&&!tap)return;
+ if(tap&&count>=3){
+  persistMutation(()=>{data.extraTaps=(data.extraTaps||0)+1});
+  return;
+ }
+ persistMutation(()=>{
+  data.companionDays??={};
+  data.companionDays[date]=(count||0)+(tap?1:0);
+ });
+}
+function showBond(b,mood){
+ const [icon,color]=moods[mood];
+ $('bondButton').setAttribute('aria-label','Affection · Lv. '+b.level+' · '+b.tier[1]+' · '+b.points+' points. View details');
+ $('bondName').textContent='Lv. '+b.level+' · '+b.tier[1];
+ $('moodLabel').textContent=icon+' '+mood;
+ $('talk').style.setProperty('--mood-color',color);
+ $('talk').dataset.mood=mood;
+ if($('profileDialog').open)renderProfile();
+ if(previousLevel&&b.level>previousLevel)toast('Affection level '+b.level+' · '+b.tier[1]);
+ previousLevel=b.level;
+}
+function renderCompanionMessage(change=false){
+ const today=localDate(),hour=new Date().getHours();
+ const b=bondScore(data,today),done=data.dates.includes(today);
+ const active=data.missions.instances[today]?.items.filter(i=>i.active)||[];
+ const left=active.filter(i=>!i.completed).length,ready=active.length>0&&!left;
+ const prior=[...Object.keys(data.companionDays||{}),...data.dates].filter(d=>d<today).sort().at(-1);
+ const away=prior?diffDays(prior,today):0;
+ if(change||giftReaction?.date!==today)giftReaction=null;
+ if(gestureReply){
+  showBond(b,gestureReply.mood);
+  $('companionMessage').textContent='“'+gestureReply.line+'”';
+  return;
+ }
+ if(giftReaction){
+  showBond(b,'Happy');
+  $('companionMessage').textContent=giftReaction.g.icon+' “'+giftReaction.g.line+'”';
+  return;
+ }
+ const mood=chooseMood({play:false,hour,done,ready,level:b.level,away,
+  special:MILESTONES.some(m=>m.day===stats.streak),missed:data.economy.missedDates.includes(addDays(today,-1))});
+ showBond(b,mood);
+ const phrases=moods[mood].slice(2);
+ const task=done?'Day '+stats.streak+' checked in. Enjoy the rest of your day!':ready?'All done! Let’s check in together.':left?left+(left===1?' mission left. You’re so close!':' missions left. Which one is next?'):'Let’s choose a first mission together.';
+ const time=hour<5?'Still awake?':hour<12?'Good morning!':hour<18?'Good afternoon!':hour<23?'Good evening!':'Time to wind down.';
+ const greeting=time+' '+b.tier[2];
+ const specialty={Excited:'We reached day '+stats.streak+'! Look how far we’ve come.', 'Missing You':'It’s been '+away+' days. I’m glad you’re back.',Happy:task,Relaxed:left?task:greeting,Motivated:greeting,Affectionate:b.tier[2]};
+ const lines=[...phrases,task,greeting,b.tier[2]];
+ if(active.length&&!ready&&!done&&mood!=='Sleepy'){
+  const title=active.find(item=>!item.completed).title;
+  lines.push('How about “'+(title.length>32?title.slice(0,31)+'…':title)+'” next?');
+ }
+ if(done)lines.push(...completedLines);
+ else if(!active.length)lines.push(...startingLines);
+ else if(!ready&&mood==='Relaxed'){
+  const pool=AERI_GREETING_LINES.filter(line=>!/(morning|night|sleep|wake|today count|disappoint|lazy|checked in|kiss|streak|check in|check-in|darling)/i.test(line));
+  const index=Math.floor(Math.random()*pool.length);
+  lines.push(pool[index],pool[(index+1)%pool.length]);
+ }
+ const context=[today,mood,b.level,done,left,ready,hour].join('|');
+ if(change){
+  const choices=(mood==='Playful'?phrases:lines).filter(line=>line!==currentAeriLine);
+  currentAeriLine=choices[Math.floor(Math.random()*choices.length)];
+ }else if(context!==lastContext)currentAeriLine=specialty[mood]||phrases[0];
+ lastContext=context;
+ const name=data.settings.userName.trim();
+ $('companionMessage').textContent='“'+(name?name+', ':'')+currentAeriLine+'”';
+}
+// Gesture geometry: eye centers and half-widths in a 101 x 134 reference frame.
+const faceMap={"assets/characters/milestones/day-07.webp": [53.29, 14.71, 7],
+"assets/characters/milestones/day-100.webp": [55.71, 15.92, 7],
+"assets/characters/milestones/day-120.webp": [55.94, 16.29, 7],
+"assets/characters/milestones/day-15.webp": [60.31, 17.63, 8],
+"assets/characters/milestones/day-150.webp": [52.36, 14.02, 7],
+"assets/characters/milestones/day-30.webp": [55.06, 15.32, 7],
+"assets/characters/milestones/day-60.webp": [55.38, 14.99, 7],
+"assets/outfits/Alpine Dirndl.webp": [48.17, 18.42, 7],
+"assets/outfits/Amber-Rose.webp": [49.34, 13.79, 7],
+"assets/outfits/Amber_Mirage.webp": [57.8, 27.3, 7],
+"assets/outfits/Apricot-Bloom.webp": [56.78, 14.62, 7],
+"assets/outfits/Astral_Enchantress.webp": [54.82, 19.25, 7],
+"assets/outfits/Autumn-Muse.webp": [71.98, 18.97, 8],
+"assets/outfits/Azure-Tide.webp": [55.75, 13.88, 7],
+"assets/outfits/Azure_Masquerade.webp": [55.52, 19.43, 8],
+"assets/outfits/Bavarian Pretzel.webp": [58.36, 20.68, 7],
+"assets/outfits/Blossom_Bride.webp": [49.71, 18.74, 7],
+"assets/outfits/Blossom_Dryad.webp": [49.57, 19.34, 7],
+"assets/outfits/Bluebell.webp": [49.99, 28.78, 10],
+"assets/outfits/Blush-Dream.webp": [52.83, 33.04, 10],
+"assets/outfits/Bunny_Blossom.webp": [55.43, 25.77, 7],
+"assets/outfits/Burgundy Court.webp": [53.76, 18.18, 7],
+"assets/outfits/Catrina_Duchess.webp": [48.59, 20.08, 7],
+"assets/outfits/Celestial_Oracle.webp": [48.36, 20.96, 7],
+"assets/outfits/Crimson.webp": [31.76, 26.98, 8],
+"assets/outfits/Crimson_Rose.webp": [50.83, 17.12, 7],
+"assets/outfits/Crystal_Oracle.webp": [57.34, 32.99, 8],
+"assets/outfits/Dutch_Charm.webp": [50.87, 19.02, 7],
+"assets/outfits/Fairy_Dream.webp": [51.99, 18.05, 7],
+"assets/outfits/Flame_Dancer.webp": [56.08, 20.31, 7],
+"assets/outfits/Forest Explorer.webp": [45.25, 19.11, 7],
+"assets/outfits/Frostveil.webp": [51.62, 24.43, 7],
+"assets/outfits/Golden_Athena.webp": [48.27, 16.61, 7],
+"assets/outfits/Goldfish_Festival.webp": [53.01, 19.06, 7],
+"assets/outfits/Hexen.webp": [56.13, 18.83, 7],
+"assets/outfits/Holly-Bells.webp": [54.73, 14.85, 7],
+"assets/outfits/Jade-Phoenix.webp": [52.13, 17.77, 7],
+"assets/outfits/Lantern_Blossom.webp": [55.57, 19.76, 7],
+"assets/outfits/Marigold_Dancer.webp": [59.24, 19.76, 7],
+"assets/outfits/Moonlit_Lantern.webp": [49.24, 24.66, 7],
+"assets/outfits/Moonlit_Priestess.webp": [54.69, 17.68, 7],
+"assets/outfits/Nerd.webp": [53.94, 14.58, 7],
+"assets/outfits/Nurse.webp": [54.41, 14.9, 7],
+"assets/outfits/Peony-Waltz.webp": [61.61, 26.1, 7],
+"assets/outfits/Phoenix_Empress.webp": [48.59, 22.77, 7],
+"assets/outfits/Royal_Hanbok.webp": [48.31, 17.72, 7],
+"assets/outfits/Sakura-Veil.webp": [56.31, 19.57, 7],
+"assets/outfits/Sakura_Yukata.webp": [56.96, 31.79, 9],
+"assets/outfits/Sapphire_Veil.webp": [51.99, 19.11, 7],
+"assets/outfits/Sleepy.webp": [48.59, 15.32, 7],
+"assets/outfits/Snowfall.webp": [46.22, 27.3, 7],
+"assets/outfits/Songpyeon_Blossom.webp": [51.48, 33.36, 7],
+"assets/outfits/Spring_Basket.webp": [51.62, 25.77, 7],
+"assets/outfits/Starry_Dancer.webp": [52.41, 18.79, 7],
+"assets/outfits/Sugar-Belle.webp": [46.36, 30.26, 9],
+"assets/outfits/Tulip_Bride.webp": [47.94, 17.63, 7],
+"assets/outfits/Valentine_Sweetheart.webp": [54.69, 19.71, 7],
+"assets/outfits/Venetian_Ruby.webp": [54.13, 20.27, 7],
+"assets/outfits/Verdant_Druid.webp": [47.9, 23.64, 7],
+"assets/characters/poses/pose-01.webp": [46, 26, 10],
+"assets/characters/poses/pose-02.webp": [50, 23, 10],
+"assets/characters/poses/pose-03.webp": [48, 22, 10],
+"assets/characters/poses/pose-04.webp": [51, 14, 7],
+"assets/characters/poses/pose-05.webp": [54, 16, 7],
+"assets/characters/poses/pose-06.webp": [51, 25, 10],
+"assets/characters/poses/pose-07.webp": [54, 14, 7]};
+function portraitGeometry(rect,width,height,path){
+ const [cx,cy,r]=faceMap[path]||[50,20,11];
+ const scale=Math.min(rect.width/(width||3),rect.height/(height||4));
+ const w=(width||3)*scale,h=(height||4)*scale;
+ const left=rect.left+(rect.width-w)/2,top=rect.top+(rect.height-h)/2;
+ return {x:left+cx*w/101,y:top+cy*h/134,r:Math.max(11,r*w/101),top};
+}
+function touchZone(p,x,y){
+ if(Math.abs(x-p.x)>p.r*1.45||y<p.top-7||y>p.y+p.r*1.16)return 'tap';
+ return y<p.y-p.r*.36?'head':'face';
+}
+function gestureKind(start,dx,dy,elapsed){
+ const x=Math.abs(dx),y=Math.abs(dy);
+ if(y>13&&y>x*.75)return 'cancel';
+ if(start==='head'&&x>=20&&y<=Math.max(13,x*.48))return 'stroke';
+ if(Math.hypot(dx,dy)>12)return 'cancel';
+ return elapsed>=600?'hold':start;
+}
+// End gesture geometry
+const gestures={
+ head:['Happy','♥','A head pat? I’ll take it!','Mmm… just a little longer.','You found my favorite spot.'],
+ face:['Playful','✦','Oh! You caught me looking.','Is there something on my cheek?','You’re making me blush!'],
+ stroke:['Relaxed','❀','That’s lovely. I could fall asleep like this.','My hair is finally behaving. Thank you!','A little peace and quiet together.'],
+ hold:['Affectionate','♥','Let’s stay here for a moment.','A quiet little hug, just for you.','I’m right here. Take a breath.'],
+ double:['Playful','✦','A secret handshake? I’m in!','Two taps! Our little signal.','Knock knock. Who’s there?'],
+ rapid:['Playful','♫','Ticklish! You win this round.','Are we playing the drums now?','All right, speedy. I’m listening!']
+};
+let pointer=null,tapRun=0,gestureReply=null,gestureTimeout;
+function facePosition(){
+ const host=portrait.getBoundingClientRect(),frame=$('actorFrame');
+ const bounds={left:host.left+frame.offsetLeft,top:host.top+frame.offsetTop,width:frame.offsetWidth,height:frame.offsetHeight};
+ return portraitGeometry(bounds,art.naturalWidth,art.naturalHeight,art.dataset.currentSrc);
+}
+function resetGesture(){
+ clearTimeout(gestureTimeout);gestureReply=null;tapRun=0;lastTap=-Infinity;
+}
+function cancelInput(){
+ pointer=null;portrait.classList.remove('pressing','ready-hold');
+ clearTimeout(holdTimer);
+}
+let holdTimer;
+function performGesture(kind){
+ if(document.hidden||$('homeSection').hidden)return;
+ const now=performance.now(),isTap=['head','face','tap'].includes(kind);
+ tapRun=isTap?(now-lastTap<475?tapRun+1:1):0;
+ lastTap=isTap?now:-Infinity;
+ if(tapRun>=4)kind='rapid';
+ else if(tapRun===2||tapRun===3)kind='double';
+ $('tapHint').hidden=true;
+ globalThis.streakAudio?.play('pop');recordVisit(true);globalThis.streakAudio?.say?.(kind);
+ clearTimeout(gestureTimeout);
+ clearTimeout(giftTimeout);giftReaction=null;
+ gestureReply=null;
+ const reaction=gestures[kind];
+ if(reaction){
+  const [mood,token,...lines]=reaction;
+  const choices=lines.filter(line=>line!==currentAeriLine);
+  currentAeriLine=choices[Math.floor(Math.random()*choices.length)];
+  gestureReply={mood,line:currentAeriLine};
+  gestureTimeout=setTimeout(()=>{gestureReply=null;lastContext='';renderCompanionMessage()},6000);
+  renderCompanionMessage();
+  reactToTouch(['double','rapid','hold'].includes(kind),token,kind);
+ }else{
+  renderCompanionMessage(true);
+  reactToTouch();
+ }
+}
+portrait.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||pointer){cancelInput();return}
+ const p=facePosition();
+ pointer={id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now(),zone:touchZone(p,e.clientX,e.clientY),stroke:false};
+ portrait.setPointerCapture(e.pointerId);
+ const rect=portrait.getBoundingClientRect();
+ portrait.style.setProperty('--px',e.clientX-rect.left+'px');
+ portrait.style.setProperty('--py',e.clientY-rect.top+'px');
+ portrait.classList.add('pressing');
+ holdTimer=setTimeout(()=>{if(pointer&&!pointer.stroke)portrait.classList.add('ready-hold')},600);
+});
+function track(e){
+ if(!pointer||e.pointerId!==pointer.id)return;
+ const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+ const kind=gestureKind(pointer.zone,dx,dy,performance.now()-pointer.start);
+ if(kind==='stroke'){
+  pointer.stroke=true;clearTimeout(holdTimer);
+  portrait.classList.remove('pressing','ready-hold');
+ }else if(kind==='cancel'&&!(pointer.zone==='head'&&Math.abs(dy)<=12&&Math.abs(dx)<20)){
+  cancelInput();return;
+ }
+ if(e.type==='pointerup'){
+  const result=pointer.stroke?'stroke':kind;
+  cancelInput();
+  if(result!=='cancel')performGesture(result);
+ }
+}
+portrait.addEventListener('pointermove',track);
+portrait.addEventListener('pointerup',track);
+for(const type of ['lostpointercapture','pointercancel'])portrait.addEventListener(type,e=>{if(pointer?.id===e.pointerId)cancelInput()});
+window.addEventListener('blur',cancelInput);
+window.addEventListener('scroll',cancelInput,{passive:true});
+document.addEventListener('pointerdown',e=>{if(!e.isPrimary)cancelInput()},true);
+portrait.addEventListener('contextmenu',e=>e.preventDefault());
+portrait.addEventListener('click',e=>{if(e.detail===0&&!e.pointerType)performGesture('tap')});
+$('bondButton').onclick=()=>{
+ const b=bondScore(data,localDate());
+ $('bondTotal').textContent=b.points+' points · '+b.tier[1];
+ $('bondNext').textContent=b.next?(b.next[0]-b.points)+' more to reach '+b.next[1]+'.':'You’ve reached the highest level.';
+ $('bondMissions').textContent=b.missions+' / 5';
+ $('bondTaps').textContent=b.taps+' / 3';
+ $('bondGifts').textContent='+'+(data.giftHistory||[]).filter(g=>g.date===localDate()).reduce((s,g)=>s+findGift(g.id).xp,0);
+ $('bondCheck').textContent=data.dates.includes(localDate())?'5 / 5':'0 / 5';
+ $('bondVisit').textContent=data.companionDays?.[localDate()]!==undefined?'2 / 2':'0 / 2';
+ $('bondMilestones').textContent=b.milestones+' × 20';
+ $('bondLevels').replaceChildren(...tiers.map(([points,label],i)=>{
+  const row=document.createElement('li');
+  row.textContent=(b.level>i?'✓ ':'')+label+' · '+points;
+  if(b.level===i+1)row.className='current-tier';
+  return row;
+ }));
+ if(!$('bondDialog').open)$('bondDialog').showModal();
+};
+$('cancelGift').onclick=()=>$('giftConfirm').close();
+function shopMode(isGift){
+ $('giftPanel').hidden=!isGift;
+ $('looksPanel').hidden=isGift;
+ $('giftTab').setAttribute('aria-pressed',String(isGift));
+ $('looksTab').setAttribute('aria-pressed',String(!isGift));
+ $('shopSub').textContent=isGift?'Pick a gift for '+(data.settings.companionName||'Aeri'):'Tap a look to preview it';
+ if(isGift)renderGifts();else renderOutfitShop();
+}
+$('looksTab').onclick=()=>shopMode(false);
+$('giftTab').onclick=()=>shopMode(true);
+function renderGifts(){
+ const n=giftCount(data,localDate()),balance=data.economy.hearts;
+ $('giftLimit').textContent=n===3?'3 / 3 sent · More tomorrow':n+' / 3 sent today';
+ $('giftGrid').replaceChildren(...gifts.map(g=>{
+  const el=document.createElement('article');
+  el.className='gift-card';
+  const icon=document.createElement('span'),name=document.createElement('b'),xp=document.createElement('small'),btn=document.createElement('button');
+  icon.textContent=g.icon;icon.setAttribute('aria-hidden','true');
+  name.textContent=g.name;xp.textContent='+'+g.xp+' Affection';
+  btn.className='secondary-btn';btn.dataset.gift=g.id;
+  btn.disabled=n>=3||balance<g.cost;
+  btn.textContent=n>=3?'Limit reached':g.cost+' ♥'+(btn.disabled?' · Need '+(g.cost-balance)+' more':' · Give');
+  btn.setAttribute('aria-label','Give '+g.name+' for '+g.cost+' Hearts');
+  btn.onclick=()=>confirmGift(g);
+  el.append(icon,name,xp,btn);
+  return el;
+ }));
+}
+function confirmGift(g){
+ const box=$('giftConfirm');
+ $('giftIcon').textContent=g.icon;
+ $('giftName').textContent=g.name;
+ $('giftSummary').textContent='Give this to '+(data.settings.companionName||'Aeri')+' for '+g.cost+' Hearts? You’ll earn '+g.xp+' Affection.';
+ $('giftAfter').textContent='Balance after gift · '+(data.economy.hearts-g.cost)+' ♥';
+ $('sendGift').textContent='Give · '+g.cost+' ♥';
+ $('sendGift').onclick=()=>{
+  if(!box.open)return;
+  box.close();
+  const date=localDate();
+  const before=bondScore(data,date).level;
+  const ok=persistMutation(()=>applyGift(data,g.id,date));
+  if(!ok){renderGifts();return}globalThis.streakAudio?.play('shine');
+  resetGesture();
+  renderEconomyUI();
+  setActiveSection('home');
+  clearTimeout(giftTimeout);
+  giftReaction={g,date};globalThis.streakAudio?.say?.('gift');
+  renderCompanionMessage();
+  giftTimeout=setTimeout(()=>{giftReaction=null;renderCompanionMessage()},9000);
+  const after=bondScore(data,date).level;
+  toast(g.icon+' +'+g.xp+' Affection'+(after>before?' · Level '+after+'!':''));
+  reactToTouch(true,g.icon);
+ };
+ box.showModal();
+}
+function renderProfile(){
+ const today=localDate(),b=bondScore(data,today),history=data.giftHistory||[];
+ const visits=Object.keys(data.companionDays||{});
+ const first=[...visits,...data.dates,...data.economy.rewards.map(r=>r.date),...history.map(g=>g.date)].filter(d=>d<=today).sort()[0]||today;
+ const avatar=selectedCharacterImage(stats.streak);
+ if($('profileAvatar').getAttribute('src')!==avatar)$('profileAvatar').src=avatar;
+ $('profileName').textContent=data.settings.companionName||'Aeri';
+ $('profileMood').textContent=$('moodLabel').textContent;
+ $('profileLevel').textContent='Lv. '+b.level+' · '+b.tier[1];
+ $('profileBar').value=b.next?(b.points-b.tier[0])/(b.next[0]-b.tier[0]):1;
+ $('profilePoints').textContent=b.points+' Affection'+(b.next?' · '+(b.next[0]-b.points)+' to '+b.next[1]:' · MAX');
+ $('together').textContent=diffDays(first,today)+1;
+ $('dayUnit').textContent=$('together').textContent==='1'?'Day':'Days';
+ $('touches').textContent=Object.values(data.companionDays||{}).reduce((a,n)=>a+n,data.extraTaps||0);
+ $('received').textContent=history.length;
+ $('profileSince').textContent='Together since '+first;
+ const next=MILESTONES.find(m=>m.day>stats.streak&&!data.milestones.unlockedDays.includes(m.day));
+ $('profileReward').textContent=next?next.emoji+' '+next.name+' · Day '+next.day+' · +20 Affection':'All milestone forms unlocked';
+ const memories=[[first,'🌱','Our first day']];
+ if(history.length)memories.push([history[0].date,findGift(history[0].id).icon,'First gift · '+findGift(history[0].id).name]);
+ if(history.length>1)memories.push([history.at(-1).date,findGift(history.at(-1).id).icon,'Latest gift · '+findGift(history.at(-1).id).name]);
+ for(const m of MILESTONES)if(data.milestones.unlockedDays.includes(m.day))memories.push(['Day '+m.day,m.emoji,m.name]);
+ $('memories').replaceChildren(...memories.map(([when,icon,text])=>{
+  const row=document.createElement('li'),date=document.createElement('small');
+  date.textContent=when;row.append(icon+' '+text,date);return row;
+ }));
+}
+$('companionTitle').onclick=()=>{
+ renderCompanionMessage();renderProfile();
+ $('profileDialog').showModal();$('profileDialog').scrollTop=0;
+};
+$('profileGifts').onclick=()=>{
+ $('profileDialog').close();$('giftPanel').hidden=false;setActiveSection('shop');
+};
+$('profileDetails').onclick=()=>{$('profileDialog').close();$('bondButton').click()};
+function initializeBond(){
+ clearTimeout(giftTimeout);giftReaction=null;
+ resetGesture();lastContext='';previousLevel=0;
+ if(!document.hidden)recordVisit();
+}
+function messageFor(s){if(!s.total)return ['Every great journey begins with one brave little step. Shall we begin?','Your story starts with a single check-in.'];if(s.streak===0)return ['Yesterday is a page already turned. I’ll be right here when you’re ready to begin again.','A fresh start is still a start.'];if(s.streak===1)return ['One day down! That little spark is yours to keep.','You showed up today. That is how every strong habit begins.'];if(s.streak===3)return ['Three days together! I can feel our little light getting brighter.','Look at us, building a rhythm. Keep that lovely momentum.'];if(s.streak>=100)return ['A hundred days of dedication. Your light has become a legend.','Look how far we have travelled. I’m proud of every step.'];if(s.streak>=30)return ['Your consistency has become something beautiful. Let’s keep growing.','Every day you return, your magic gets a little stronger.'];if(s.streak>=7)return ['A whole week of showing up. You’re stronger than yesterday.','Seven days of effort, and so much more ahead.'];return ['Another day, another little promise kept. I’m glad we’re here.','You don’t need a perfect day. Just one small step.'];}
+function updateUI(){
+ awardSeason(data,localDate(),isoWeekKey());
+ stats=calculate();save();const today=localDate(),done=data.dates.includes(today),level=getLevel(),msg=messageFor(stats);
+ setCharacterImage(selectedCharacterImage(stats.streak));
+ $('dateLabel').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date());
+ const userName=data.settings.userName.trim();
+ $('greetingTitle').textContent=userName?(done?`You made today count, ${userName}.`:`Welcome back, ${userName}.`):done?'You made today count.':'Welcome back.';
+ $('greetingSubtitle').textContent=done?'Your daily promise is complete. Take a moment to enjoy it.':'Small steps make a little magic add up.';
+ $('companionTitle').textContent=data.settings.companionName||'Aeri';
+ renderCompanionMessage();
+ $('currentStreak').textContent=stats.streak;
+ $('journeyTotal').textContent=$('totalDays').textContent=stats.total;
+ $('longestStreak').textContent=stats.best;
+ const milestone=MILESTONES.find(m=>m.day>stats.streak)||null;
+ const next=milestone||MILESTONES.at(-1),previous=[...MILESTONES].reverse().find(m=>m.day<=stats.streak);
+ const start=previous?previous.day:0,span=next.day-start,progress=milestone?Math.max(0,Math.min(100,(stats.streak-start)/span*100)):100;
+ $('levelPill').textContent=`Level ${MILESTONES.filter(m=>data.unlocked.includes(m.day)).length||1}`;
+ $('progressCount').textContent=milestone?`${stats.streak} / ${next.day}`:`${stats.streak} days`;
+ $('progressPercent').textContent=milestone?`${Math.round(progress)}% there`:'All milestones reached';
+ $('progressFill').style.width=progress+'%';$('progressStart').textContent=`Day ${start}`;$('progressEnd').textContent=milestone?`Day ${next.day}`:'Legendary';
+ $('rewardIcon').textContent=milestone?next.emoji:'👑';$('rewardName').textContent=milestone?next.name:'Legendary form unlocked';$('rewardSub').textContent=milestone?next.sub:'You have reached every milestone.';
+ const state=[...MILESTONES].reverse().find(m=>data.unlocked.includes(m.day))?.day||1;
+
+ renderCalendar();renderAchievements();renderEconomyUI();
+ if(typeof renderMissionUI==='function')renderMissionUI();
+ if(stats.fresh?.length){} // milestone rewards are announced by the check-in flow.
+ renderOutfitUI();
+}
+let lastObservedLocalDate=localDate();
+function refreshForLocalDateChange(){
+ processMissedDates();
+ const current=localDate();
+ if(!document.hidden)recordVisit();
+ if(current===lastObservedLocalDate){renderCompanionMessage();return false;}
+ resetGesture();
+ lastObservedLocalDate=current;
+ if($('giftConfirm').open)$('giftConfirm').close();
+ if($('look').open)$('look').close();
+ selectedDay=null;
+ ensureWeeklyOutfitSlots();
+ ensureDailyInstance(current);
+ updateUI();
+ if($('bondDialog').open)$('bondButton').onclick();
+ renderMissionUI();
+ const now=new Date();
+ if(calendarDate.getFullYear()===now.getFullYear()&&calendarDate.getMonth()===now.getMonth())calendarDate=new Date(now.getFullYear(),now.getMonth(),1);
+ renderCalendar();
+ renderAchievements();
+ return true;
+}
+function scheduleLocalMidnightCheck(){
+ const now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,1);
+ window.setTimeout(()=>{refreshForLocalDateChange();scheduleLocalMidnightCheck();},Math.max(250,next.getTime()-now.getTime()));
+}
+function renderCalendar(){
+ const y=calendarDate.getFullYear(),m=calendarDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),today=localDate(),grid=$('calendarGrid');
+ const protectedSet=new Set(data.economy.protectedDates.map(x=>x.date));
+ $('monthLabel').textContent=new Intl.DateTimeFormat(undefined,{month:'long',year:'numeric'}).format(calendarDate);grid.innerHTML='';
+ ['S','M','T','W','T','F','S'].forEach(w=>{const e=document.createElement('div');e.className='weekday';e.textContent=w;grid.append(e)});
+ for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';grid.append(e)}
+ let count=0;
+ for(let d=1;d<=days;d++){const date=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,future=date>today,done=data.dates.includes(date),isProtected=!done&&protectedSet.has(date),missed=date<today&&!done&&!isProtected,el=document.createElement('button');el.type='button';el.className='day'+(done?' done':isProtected?' protected':missed?' missed':future?' future':'')+(date===today?' today':'')+(selectedDay===date?' selected':'');el.textContent=d;el.setAttribute('aria-label',`${date}${done?', completed':isProtected?', protected by Streak Freeze':missed?', missed':date===today?', today':''}`);if(done)count++;el.addEventListener('click',()=>{selectedDay=selectedDay===date?null:date;renderCalendar();if(typeof renderHistory==='function')renderHistory();$('calendarHint').textContent=done?'A day you showed up for yourself.':isProtected?'Protected by a Streak Freeze.':missed?'A missed day. Tomorrow is another chance.':future?'A page waiting to be written.':'Today is yours to shape.'});grid.append(el)}
+ $('monthTotal').textContent=`${count} ${count===1?'check-in':'check-ins'}`;
+}
+function renderAchievements(){
+ const list=$('achievementList');list.innerHTML='';
+ MILESTONES.forEach(m=>{const el=document.createElement('div');const unlocked=data.unlocked.includes(m.day);el.className='achievement'+(unlocked?' unlocked':'');el.title=m.sub;el.setAttribute('aria-label',`${m.name}, day ${m.day}. ${unlocked?'Unlocked':'Locked'}. ${m.sub}`);el.innerHTML=`<span class="medal"><img class="milestone-art" src="${m.image}" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="medal-emoji" hidden>${m.emoji}</span></span><strong>${m.short}</strong><small>Day ${m.day}</small>`;list.append(el)});
+}
+function celebrate(){for(let i=0;i<48;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=['#ff9b54','#b9a5e8','#f5bfd0','#b8dfcc','#f7d985'][i%5];p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDelay=Math.random()*.35+'s';document.body.append(p);setTimeout(()=>p.remove(),2200)}}
+function showModal(title,message,emoji='✨'){$('modalTitle').textContent=title;$('modalMessage').textContent=message;$('modalEmoji').textContent=emoji;$('modalBackdrop').classList.add('show');$('modalClose').focus()}
+function checkIn(){
+ processMissedDates();
+ const today=localDate();
+ if(data.dates.includes(today)){toast('You have already checked in today.');return false;}
+ const instance=ensureDailyInstance(today),valid=instance.items.filter(item=>item.active);
+ if(valid.length===0){toast('Add or activate at least one mission before checking in.');renderMissionUI();return false;}
+ if(valid.some(item=>!item.completed)){toast('Complete every active mission before checking in.');renderMissionUI();return false;}
+ if(data.missions.snapshots[today]){toast('A historical snapshot already exists for today. Duplicate check-in is blocked.');return false;}
+ const before=clone(data);
+ let prizes=[];
+ try{
+  instance.locked=true;data.missions.snapshots[today]={date:today,items:clone(instance.items)};
+  data.dates=sortedUnique([...data.dates,today]);stats=calculate();prizes=awardSeason(data,today,isoWeekKey());
+  if(!save())throw Error(storageLoadError||'Local storage save failed.');
+ }catch(error){data=attachLegacyAccessors(before);stats=calculate();toast(`Check-in was not saved: ${error.message}`);renderMissionUI();return false;}
+ globalThis.streakAudio?.play('checkin');globalThis.streakAudio?.say?.('checkin');giftReaction=null;resetGesture();updateUI();renderEconomyUI();reactedToday=true;if(motionEnabled())celebrate();
+ const newly=data.milestones.unlockedDays.filter(x=>!before.milestones.unlockedDays.includes(x)).map(day=>MILESTONES.find(m=>m.day===day));
+ const previous=before.stats.currentStreak,wasReturning=before.stats.totalCheckedInDays>0&&previous===0;
+ if(newly.length){const m=newly.at(-1);showModal(`${m.name} unlocked!`,`${data.settings.companionName||'Aeri'} has reached a new form. ${m.sub}`,m.emoji);}
+ else if(wasReturning)showModal('A fresh beginning!',`Your new streak has started. ${data.settings.companionName||'Aeri'} is glad you’re back.`,'🌱');
+ else showModal(previous===0?'First spark!':`${stats.streak}-day streak!`,stats.streak===1?'Your first check-in is complete. A little consistency starts here.':`You showed up again. ${stats.streak} days of steady progress — keep it going.`,'🔥');
+ if(prizes.length)$('modalMessage').textContent+=' Seasonal reward: '+prizes.join(', ')+'. Find it in Wardrobe.';
+ return true;
+}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600)}
+function refreshProfile(){
+ $('nameInput').value=data.settings.userName;
+ $('companionInput').value=data.settings.companionName||'Aeri';
+}
+function exportData(){try{const backup=StorageRepository.export(data),blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`StreakMate-backup-${localDate()}.json`;a.click();URL.revokeObjectURL(url);toast('Your backup is ready.')}catch(e){toast(`Could not export: ${e.message}`)}}
+function importData(file){
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(reader.result),candidate=StorageRepository.import(parsed);
+   StorageRepository.validate(candidate);
+   if(!confirm('Replace your current progress and settings with this backup?'))return;
+   try{StorageRepository.save(candidate);}catch(error){throw Error(`Backup was not imported because it could not be saved: ${error.message}`);}
+   data=attachLegacyAccessors(candidate);initializeBond();ensureWeeklyOutfitSlots();stats=calculate();updateUI();refreshProfile();toast('Backup imported successfully.');
+  }catch(e){toast(`Could not import: ${e.message}`);}
+  finally{$('importFile').value='';}
+ };
+ reader.onerror=()=>toast('Could not read the selected backup file.');
+ reader.readAsText(file);
+}
+function resetData(){
+ if(!confirm('Reset all StreakMate data? This permanently removes your check-ins, records and settings.'))return;
+ const candidate=attachLegacyAccessors(defaultData());
+ try{StorageRepository.save(candidate);}
+ catch(error){toast(`Reset was not completed because the data could not be saved: ${error.message}`);return;}
+ data=candidate;initializeBond();ensureWeeklyOutfitSlots();stats=calculate();updateUI();refreshProfile();toast('Your data has been reset.');
+}
+function focusAeri(on){
+ document.body.classList.toggle('focus-aeri',on);
+ const button=$('expandAeri');
+ button.setAttribute('aria-pressed',String(on));
+ button.title=on?'Exit full screen':'Full screen companion';
+ button.querySelector('path').setAttribute('d',on?'M6 6l12 12M6 18L18 6':'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5');
+}
+$('expandAeri').onclick=()=>focusAeri(!document.body.classList.contains('focus-aeri'));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.body.classList.contains('focus-aeri'))focusAeri(false)});
+function setActiveSection(name){
+ globalThis.streakAudio?.stopVoice?.();
+ if(name!=='home')focusAeri(false);
+ const allowed=['home','missions','shop','wardrobe','journey','settings'];if(!allowed.includes(name))return;
+ document.querySelectorAll('[data-app-section]').forEach(section=>{const active=section.dataset.appSection===name;section.hidden=!active;section.classList.toggle('is-active',active)});
+ document.querySelectorAll('[data-section-target]').forEach(button=>{const active=button.dataset.sectionTarget===name;button.classList.toggle('active',active);button.setAttribute('aria-current',active?'page':'false')});
+ if(name!=='home'){resetGesture();cancelInput();lastContext=''}
+ else renderCompanionMessage();
+ syncMotion();
+ renderOutfitUI();
+ window.scrollTo({top:0,behavior:'auto'});
+}
+// Global click feedback: emit a small cluster of hearts without intercepting the click.
+document.addEventListener('click',event=>{
+ if(!motionEnabled()||portrait.contains(event.target))return;
+ const x=Number.isFinite(event.clientX)&&event.clientX!==0?event.clientX:(event.target.getBoundingClientRect?.().left||0)+(event.target.getBoundingClientRect?.().width||0)/2;
+ const y=Number.isFinite(event.clientY)&&event.clientY!==0?event.clientY:(event.target.getBoundingClientRect?.().top||0)+(event.target.getBoundingClientRect?.().height||0)/2;
+ for(let i=0;i<4;i++){
+  const heart=document.createElement('span');heart.className='click-heart';heart.textContent='♥';
+  heart.style.left=`${x+(Math.random()*18-9)}px`;heart.style.top=`${y+(Math.random()*12-6)}px`;
+  heart.style.fontSize=`${9+Math.random()*6}px`;heart.style.setProperty('--heart-x',`${Math.random()*54-27}px`);
+  heart.style.setProperty('--heart-y',`${-34-Math.random()*38}px`);heart.style.setProperty('--heart-rotate',`${Math.random()*70-35}deg`);
+  document.body.appendChild(heart);heart.addEventListener('animationend',()=>heart.remove(),{once:true});
+ }
+},{passive:true});
+
+document.querySelectorAll('[data-section-target]').forEach(button=>button.addEventListener('click',()=>setActiveSection(button.dataset.sectionTarget)));
+refreshProfile();
+$('checkinBtn').addEventListener('click',checkIn);
+$('prevMonth').addEventListener('click',()=>{calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()-1,1);selectedDay=null;renderCalendar()});
+$('nextMonth').addEventListener('click',()=>{const next=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+1,1),now=new Date();if(next>new Date(now.getFullYear(),now.getMonth(),1))return;calendarDate=next;selectedDay=null;renderCalendar()});
+function closeCelebration(){
+ $('modalBackdrop').classList.remove('show');
+ if(reactedToday){reactedToday=false;reactToTouch(true)}
+}
+$('modalClose').addEventListener('click',closeCelebration);
+$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeCelebration()});
+$('saveSettings').addEventListener('click',()=>{const userName=$('nameInput').value.trim(),companionName=$('companionInput').value.trim()||'Aeri';const ok=persistMutation(()=>{data.settings.userName=userName;data.settings.companionName=companionName;});if(ok){updateUI();refreshProfile();toast('Settings saved.');}});
+$('exportBtn').addEventListener('click',exportData);$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',e=>importData(e.target.files[0]));
+$('resetBtn').addEventListener('click',resetData);
+$('buyFreezeBtn').addEventListener('click',purchaseStreakFreeze);
+$('pwaInfoBtn').addEventListener('click',()=>alert('StreakMate is configured as an installable PWA. Deploy the complete app folder to an HTTPS host, then open the site in your browser. On iPhone, use Safari > Share > Add to Home Screen. On Android, use Chrome > Install app or Add to Home Screen. The app shell and companion artwork are cached for offline use after the first successful load. Your data is stored locally on this device; use Export JSON regularly for backup.'));
+initializeBond();
+initMissionFunctionality();
+setInterval(()=>{if(!document.hidden)refreshForLocalDateChange()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshForLocalDateChange();});
+window.addEventListener('focus',refreshForLocalDateChange);
+window.addEventListener('pageshow',refreshForLocalDateChange);
+scheduleLocalMidnightCheck();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCelebration()});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>toast('Offline setup failed. Please reconnect and reload.'));
+
+// The bar collapses automatically after a short period without interaction.
+(function initFloatingNavigation(){
+ const nav=$('bottomNavigation');
+ const toggle=$('navigationToggle');
+ if(!nav||!toggle)return;
+ let idleTimer=null;
+ const IDLE_DELAY=3500;
+ const scheduleClose=()=>{
+   clearTimeout(idleTimer);
+   idleTimer=setTimeout(()=>setExpanded(false),IDLE_DELAY);
+ };
+ const setExpanded=expanded=>{
+   clearTimeout(idleTimer);
+   nav.classList.toggle('is-expanded',expanded);const returnFocus=!expanded&&nav.contains(document.activeElement);nav.inert=!expanded;
+   nav.setAttribute('aria-hidden',String(!expanded));
+   toggle.setAttribute('aria-expanded',String(expanded));
+   toggle.setAttribute('aria-label',expanded?'Navigation menu open':'Open navigation menu');
+   toggle.classList.toggle('is-open',expanded);
+   if(returnFocus)requestAnimationFrame(()=>toggle.focus({preventScroll:true}));
+   if(expanded)scheduleClose();
+ };
+ const close=()=>setExpanded(false);
+ const keepOpenWhileUsing=()=>{ if(nav.classList.contains('is-expanded'))scheduleClose(); };
+ toggle.addEventListener('click',event=>{
+   event.preventDefault(); event.stopPropagation();
+   if(nav.classList.contains('is-expanded'))close(); else {setExpanded(true);if(event.detail===0)nav.querySelector('.active,button')?.focus({preventScroll:true});}
+ });
+ nav.addEventListener('click',event=>{
+   event.stopPropagation();
+   if(event.target.closest('[data-section-target]'))close(); else keepOpenWhileUsing();
+ });
+ ['pointerdown','pointermove','focusin','keydown'].forEach(type=>nav.addEventListener(type,keepOpenWhileUsing));
+ document.addEventListener('pointerdown',event=>{
+   if(nav.classList.contains('is-expanded')&&!nav.contains(event.target)&&!toggle.contains(event.target))close();
+ });
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')close();});
+ close();
+})();
+
+setActiveSection('home');
+updateUI();
+})();
+</script>
+<script src="assets/sounds.js"></script>
+<script src="assets/aeri-voice.js"></script>
+<script src="audio.js"></script>
+</body>
+</html>
